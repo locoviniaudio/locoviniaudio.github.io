@@ -52,11 +52,11 @@ EQ_MODS=[
  ('tt','Transiente / Tono','Separa el golpe (transiente) del cuerpo (tono) dentro de una banda y trabaja solo uno de los dos.','en guitarras de metal, bajar el tono entre 100 y 200 Hz y dejar intacto el ataque para no perder peso.','eq-transiente'),
  ('sat','Saturación por banda','Realza y satura solo la zona elegida, con 10 tipos de saturación y calidad seleccionable.','dar brillo a una voz o a unos platos saturando en lugar de ecualizar, que suena más natural.','eq-saturacion'),
  ('res','Limpiar resonancias','Detecta y suaviza resonancias molestas mientras suena. Puede cortar solo en puntos específicos o en todo el espectro.','quitar el “silbido” de una voz o el anillo de una caja sin opacar el sonido.','eq-resonancias'),
- ('suav','Suavizar agudos','Hace los agudos más dulces y menos ásperos, sin quitarles presencia.','platos o voces digitales que cansan el oído después de varias escuchas.'),
+ ('suav','Suavizar agudos','Hace los agudos más dulces y menos ásperos, sin quitarles presencia.','platos o voces digitales que cansan el oído después de varias escuchas.','eq-suavizar'),
  ('des','De-esser','Controla las eses durante toda la interpretación, aunque cambien de lugar y de nivel.','voces que tienen eses suaves en una estrofa y cortantes en el coro.','eq-deesser'),
  ('pic','Control de picos','Recorta solo los picos antes del resto de la cadena: limitador, clip suave, clip duro o clip + limitador.','evitar que un grito o un golpe dispare el compresor de más.','eq-picos'),
  ('tt','Transientes y sostenido','Controla el ataque y la cola de cada golpe.','acortar la cola del bombo en rock y metal para que la mezcla respire.','eq-sostenido'),
- ('aire','Aire','Agrega brillo sedoso arriba de la mezcla, en fase lineal, sin volverse estridente.','recuperar el aire que se perdió al controlar sibilancias y resonancias.'),
+ ('aire','Aire','Agrega brillo sedoso arriba de la mezcla, en fase lineal, sin volverse estridente.','recuperar el aire que se perdió al controlar sibilancias y resonancias.','eq-aire'),
  ('ext','Plugin externo','Carga hasta 4 plugins de otras marcas dentro de la cadena, con buscador y favoritos.','meter una puerta de ruido o un compresor favorito sin salir de la misma ventana.','eq-externo'),
 ]
 VOZ_MODS=[
@@ -78,7 +78,7 @@ MAS_MODS=[
  ('aire','Aire','Brillo sedoso y suave al final de la cadena.','devolver claridad después de suavizar agudos.','master-aire'),
  ('gra','Generador de graves','Dos modos: disparado por el bombo (PA con subs fuertes) o psicoacústico (PA pequeños sin mucho sub).','que el bombo se sienta en el pecho aunque el sistema sea limitado.','master-graves'),
  ('est','Estéreo','Abre un poco la imagen estéreo sin perder el centro, con los graves siempre en mono y protección de fase.','que el público escuche las dos cajas del PA, no una mezcla “mono”.','master-estereo'),
- ('ext','Plugin externo','Hasta 4 plugins de otras marcas dentro de la cadena.','sumar una herramienta específica sin otra computadora.'),
+ ('ext','Plugin externo','Hasta 4 plugins de otras marcas dentro de la cadena.','sumar una herramienta específica sin otra computadora.','master-externo'),
 ]
 
 GAL_MASTER=[('picos','Control de picos HARD → SOFT'),('eq','EQ dinámico con AUTO'),('transiente','Transiente / Tono en Mid'),('resonancias','Limpiar resonancias'),('suavizar','Suavizar agudos'),('deesser','De-esser por zona'),('aire','Aire'),('graves','Generador de graves'),('estereo','Estéreo'),('picos2','Control de picos al final')]
@@ -103,7 +103,7 @@ document.querySelectorAll('.thumb').forEach(function(b){b.addEventListener('clic
 document.querySelectorAll('.win img,.collage img').forEach(function(i){i.style.cursor='zoom-in';i.addEventListener('click',function(){open(i.src,i.alt)})});
 d.addEventListener('click',function(e){if(e.target===d||e.target.tagName==='BUTTON')d.close()});})();
 </script>'''
-prev_banner = '''<div class="pvbar"><div class="wrap"><b>Vista previa para revisar</b> · Todavía no está publicada en locoviniaudio.net. Las capturas del EQ son de la versión que publicamos en Instagram (v1.11).</div></div>''' if PREVIEW else ''
+prev_banner = '''<div class="pvbar"><div class="wrap"><b>Vista previa para revisar</b> · Todavía no está publicada en locoviniaudio.net. Revisa textos, capturas y cómo se ve en tu celular antes de publicar.</div></div>''' if PREVIEW else ''
 
 extra_css='''
 .pvbar{background:var(--latte);color:var(--on-latte);font-size:14px}.pvbar .wrap{padding-block:10px}

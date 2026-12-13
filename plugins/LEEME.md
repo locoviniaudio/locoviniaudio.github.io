@@ -20,7 +20,7 @@ Estado al 13/12/2026, 11:50 (Ecuador). Rama `plugins-borrador`, todavía SIN pub
 
 ## Avance 13/12/2026, 16:25
 - Página rehecha con muchas capturas (pedido de Fernando): portada con collage de VOZ, EQ y MASTER; foto en cada tarjeta de la suite; miniatura en CADA módulo (recorte de la parte que lo distingue, carpeta img/mini) que abre la captura grande en un visor; se quitaron las galerías.
-- Capturas del EQ: recortadas de la publicación de Instagram del 30/11 (v1.11), img/eq-*.webp. Suavizar agudos y Aire del EQ no tienen captura. Plugin externo del MASTER tampoco.
+- Capturas del EQ: recortadas de la publicación de Instagram del 30/11 (v1.11); Suavizar agudos y Aire (v1.18) subidas por Fernando a Dropbox; Plugin externo del MASTER (v0.7.0, con UADx Ampex ATR-102) sacada por Claude en la Mac. Ya todos los módulos tienen foto (27).
 - Vista previa actualizada; Fernando la está revisando. NO publicar hasta que él apruebe.
 
 ## Falta
