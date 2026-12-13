@@ -264,6 +264,7 @@ iframe.am{width:100%;height:175px;border:0;border-radius:10px;overflow:hidden;ba
 .gal figure{flex:0 0 min(86%,720px);scroll-snap-align:start;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .gal img{display:block;width:100%;height:auto}
 .gal figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
+.shotcap{margin-top:10px;font-size:13.5px;color:var(--muted)}
 .galnav{display:flex;gap:8px;margin-top:12px}
 .galnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);font-size:18px;cursor:pointer}
 .galnav button:hover{border-color:var(--latte)}
@@ -369,15 +370,10 @@ iframe.am{width:100%;height:175px;border:0;border-radius:10px;overflow:hidden;ba
         <ul class="pts">
           <li>Trabaja como extensión ARA: analiza la canción completa, no solo lo que está sonando.</li>
           <li>La voz sale siempre al mismo nivel promedio (−18 dB RMS donde hay voz).</li>
-          <li>Botón para comparar con la voz original al mismo volumen.</li>
+          <li>Bypass general al mismo volumen, para comparar con la voz original sin engañarse.</li>
         </ul>
       </div>
-      <figure class="shot" aria-label="LOCOVINIAUDIO VOZ">
-  <div class="win"><div class="tb"><i></i><i></i><i></i><span>LOCOVINIAUDIO VOZ</span></div>
-  <div class="chain"><span style="--mc:#c27f7f">Picos</span><span style="--mc:#c98a6b">Dinámica</span><span style="--mc:#88a86f">Gate</span><span style="--mc:#a9a3c9">Sibilancia</span><span style="--mc:#9fc0a8">Respiraciones</span><span style="--mc:#d4a5a5">Boca</span><span style="--mc:#a7b5c4">Ruido</span></div>
-  <svg class="curve" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C60 108 90 70 140 72 S220 118 270 112 S330 40 380 52 S470 120 520 96 S580 78 600 80" fill="none" stroke="var(--latte)" stroke-width="2.5"/><path d="M0 110 C60 108 90 70 140 72 S220 118 270 112 S330 40 380 52 S470 120 520 96 S580 78 600 80 L600 160 L0 160Z" fill="var(--glow)"/></svg>
-  </div>
-</figure>
+      <figure class="shot"><div class="win"><img src="img/voz-cubase-ara.webp" alt="locoviniAUDIO VOZ dentro de Cubase trabajando con música real" width="1511" height="812" loading="lazy"></div><figcaption class="shotcap">Dentro de Cubase: VOZ abierto en la zona inferior como extensión ARA, leyendo toda la toma.</figcaption></figure>
     </div>
     <h3 class="subh2">Los módulos, en orden de la cadena</h3>
     <div class="mods"><article class="mod" style="--mc:#c27f7f">
@@ -415,6 +411,9 @@ iframe.am{width:100%;height:175px;border:0;border-radius:10px;overflow:hidden;ba
   <p>Limpia ruido de fondo y de sala de grabaciones no tan profesionales.</p>
   <p class="use"><b>En la práctica:</b> tomas hechas en casa que necesitan sonar de estudio.</p>
 </article></div>
+    <h3 class="subh2">Cada módulo, trabajando con música real</h3>
+<div class="gal" id="gal-voz" tabindex="0" aria-label="Capturas de los módulos de VOZ"><figure><img src="img/voz-picos.webp" alt="locoviniAUDIO VOZ, Picos: los golpes que pasan el techo, controlados" width="1440" height="726" loading="lazy"><figcaption>Picos: los golpes que pasan el techo, controlados</figcaption></figure><figure><img src="img/voz-dinamica.webp" alt="locoviniAUDIO VOZ, Dinámica: frases (dorado) y palabras (morado) con sus tres umbrales" width="1440" height="726" loading="lazy"><figcaption>Dinámica: frases (dorado) y palabras (morado) con sus tres umbrales</figcaption></figure><figure><img src="img/voz-gate.webp" alt="locoviniAUDIO VOZ, Gate: baja poco entre frases y silencia entre bloques largos" width="1440" height="726" loading="lazy"><figcaption>Gate: baja poco entre frases y silencia entre bloques largos</figcaption></figure><figure><img src="img/voz-respiraciones.webp" alt="locoviniAUDIO VOZ, Respiraciones: detectadas solas y menos presentes" width="1440" height="726" loading="lazy"><figcaption>Respiraciones: detectadas solas y menos presentes</figcaption></figure><figure><img src="img/voz-sibilancia.webp" alt="locoviniAUDIO VOZ, Sibilancia: eses y plosivas marcadas una por una" width="1440" height="726" loading="lazy"><figcaption>Sibilancia: eses y plosivas marcadas una por una</figcaption></figure><figure><img src="img/voz-boca.webp" alt="locoviniAUDIO VOZ, Ruidos de boca: cada chasquido marcado en verde" width="1440" height="726" loading="lazy"><figcaption>Ruidos de boca: cada chasquido marcado en verde</figcaption></figure><figure><img src="img/voz-limpieza.webp" alt="locoviniAUDIO VOZ, Limpieza: ruido de fondo aprendido en las pausas" width="1440" height="726" loading="lazy"><figcaption>Limpieza: ruido de fondo aprendido en las pausas</figcaption></figure></div>
+<div class="galnav" data-g="gal-voz"><button type="button" data-d="-1" aria-label="Captura anterior">←</button><button type="button" data-d="1" aria-label="Captura siguiente">→</button></div>
     <h3 class="subh2">Datos técnicos</h3>
     <dl class="specs"><div><dt>Uso</dt><dd>Estudio · edición de voces</dd></div><div><dt>Formato</dt><dd>Extensión ARA (VST3)</dd></div><div><dt>Sistema</dt><dd>Windows · Cubase</dd></div><div><dt>Salida</dt><dd>−18 dB RMS promedio</dd></div><div><dt>Estado</dt><dd>En desarrollo, en uso real</dd></div></dl>
   </div>
@@ -565,8 +564,8 @@ iframe.am{width:100%;height:175px;border:0;border-radius:10px;overflow:hidden;ba
   <p class="use"><b>En la práctica:</b> sumar una herramienta específica sin otra computadora.</p>
 </article></div>
     <h3 class="subh2">Cada módulo, trabajando con música real</h3>
-<div class="gal" id="galeria" tabindex="0" aria-label="Capturas de los módulos del MASTER"><figure><img src="img/master-picos.webp" alt="locoviniAUDIO MASTER, módulo Control de picos HARD → SOFT" width="1295" height="872" loading="lazy"><figcaption>Control de picos HARD → SOFT</figcaption></figure><figure><img src="img/master-eq.webp" alt="locoviniAUDIO MASTER, módulo EQ dinámico con AUTO" width="1295" height="872" loading="lazy"><figcaption>EQ dinámico con AUTO</figcaption></figure><figure><img src="img/master-transiente.webp" alt="locoviniAUDIO MASTER, módulo Transiente / Tono en Mid" width="1295" height="872" loading="lazy"><figcaption>Transiente / Tono en Mid</figcaption></figure><figure><img src="img/master-resonancias.webp" alt="locoviniAUDIO MASTER, módulo Limpiar resonancias" width="1295" height="872" loading="lazy"><figcaption>Limpiar resonancias</figcaption></figure><figure><img src="img/master-suavizar.webp" alt="locoviniAUDIO MASTER, módulo Suavizar agudos" width="1295" height="872" loading="lazy"><figcaption>Suavizar agudos</figcaption></figure><figure><img src="img/master-deesser.webp" alt="locoviniAUDIO MASTER, módulo De-esser por zona" width="1295" height="872" loading="lazy"><figcaption>De-esser por zona</figcaption></figure><figure><img src="img/master-aire.webp" alt="locoviniAUDIO MASTER, módulo Aire" width="1295" height="872" loading="lazy"><figcaption>Aire</figcaption></figure><figure><img src="img/master-graves.webp" alt="locoviniAUDIO MASTER, módulo Generador de graves" width="1295" height="872" loading="lazy"><figcaption>Generador de graves</figcaption></figure><figure><img src="img/master-estereo.webp" alt="locoviniAUDIO MASTER, módulo Estéreo" width="1295" height="872" loading="lazy"><figcaption>Estéreo</figcaption></figure><figure><img src="img/master-picos2.webp" alt="locoviniAUDIO MASTER, módulo Control de picos al final" width="1295" height="872" loading="lazy"><figcaption>Control de picos al final</figcaption></figure></div>
-<div class="galnav"><button type="button" data-d="-1" aria-label="Captura anterior">←</button><button type="button" data-d="1" aria-label="Captura siguiente">→</button></div>
+<div class="gal" id="galeria" tabindex="0" aria-label="Capturas de los módulos de MASTER"><figure><img src="img/master-picos.webp" alt="locoviniAUDIO MASTER, Control de picos HARD → SOFT" width="1295" height="872" loading="lazy"><figcaption>Control de picos HARD → SOFT</figcaption></figure><figure><img src="img/master-eq.webp" alt="locoviniAUDIO MASTER, EQ dinámico con AUTO" width="1295" height="872" loading="lazy"><figcaption>EQ dinámico con AUTO</figcaption></figure><figure><img src="img/master-transiente.webp" alt="locoviniAUDIO MASTER, Transiente / Tono en Mid" width="1295" height="872" loading="lazy"><figcaption>Transiente / Tono en Mid</figcaption></figure><figure><img src="img/master-resonancias.webp" alt="locoviniAUDIO MASTER, Limpiar resonancias" width="1295" height="872" loading="lazy"><figcaption>Limpiar resonancias</figcaption></figure><figure><img src="img/master-suavizar.webp" alt="locoviniAUDIO MASTER, Suavizar agudos" width="1295" height="872" loading="lazy"><figcaption>Suavizar agudos</figcaption></figure><figure><img src="img/master-deesser.webp" alt="locoviniAUDIO MASTER, De-esser por zona" width="1295" height="872" loading="lazy"><figcaption>De-esser por zona</figcaption></figure><figure><img src="img/master-aire.webp" alt="locoviniAUDIO MASTER, Aire" width="1295" height="872" loading="lazy"><figcaption>Aire</figcaption></figure><figure><img src="img/master-graves.webp" alt="locoviniAUDIO MASTER, Generador de graves" width="1295" height="872" loading="lazy"><figcaption>Generador de graves</figcaption></figure><figure><img src="img/master-estereo.webp" alt="locoviniAUDIO MASTER, Estéreo" width="1295" height="872" loading="lazy"><figcaption>Estéreo</figcaption></figure><figure><img src="img/master-picos2.webp" alt="locoviniAUDIO MASTER, Control de picos al final" width="1295" height="872" loading="lazy"><figcaption>Control de picos al final</figcaption></figure></div>
+<div class="galnav" data-g="galeria"><button type="button" data-d="-1" aria-label="Captura anterior">←</button><button type="button" data-d="1" aria-label="Captura siguiente">→</button></div>
     <h3 class="subh2">Datos técnicos</h3>
     <dl class="specs"><div><dt>Uso</dt><dd>Bus máster en vivo</dd></div><div><dt>Formato</dt><dd>App independiente, VST3 y AU</dd></div><div><dt>Sistema</dt><dd>Mac y Windows</dd></div><div><dt>Latencia</dt><dd>0.5 ms (24 muestras)</dd></div><div><dt>Conexión</dt><dd>Inserto analógico del máster</dd></div></dl>
   </div>
@@ -617,10 +616,10 @@ b.addEventListener('click',function(){var n=actual()==='dark'?'light':'dark';r.s
 pinta();})();
 </script>
 <script>
-(function(){var g=document.getElementById('galeria');if(!g)return;
-function mv(d){var w=g.querySelector('figure').getBoundingClientRect().width+14;g.scrollBy({left:d*w,behavior:'smooth'})}
-document.querySelectorAll('.galnav button').forEach(function(b){b.addEventListener('click',function(){mv(+b.dataset.d)})});
-g.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){mv(1);e.preventDefault()}if(e.key==='ArrowLeft'){mv(-1);e.preventDefault()}});})();
+(function(){function mv(g,d){var w=g.querySelector('figure').getBoundingClientRect().width+14;g.scrollBy({left:d*w,behavior:'smooth'})}
+document.querySelectorAll('.galnav').forEach(function(n){var g=document.getElementById(n.dataset.g);if(!g)return;
+n.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){mv(g,+b.dataset.d)})});
+g.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){mv(g,1);e.preventDefault()}if(e.key==='ArrowLeft'){mv(g,-1);e.preventDefault()}});});})();
 </script>
 </body>
 </html>

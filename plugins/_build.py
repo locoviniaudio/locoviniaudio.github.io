@@ -1,5 +1,6 @@
 import re,sys,json
-src=open('/home/claude/locoviniaudio.github.io/index.html').read()
+import os
+src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html')).read()
 head=src[:src.find('<style')]
 css=src[src.find('<style>')+7:src.find('</style>')]
 hdr=src[src.find('<header class="bar">'):src.find('</header>')+9]
@@ -30,9 +31,10 @@ def mods(lst):
 def specs(rows):
     return '<dl class="specs">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rows)+'</dl>'
 
-def shot(label, chain, img=None):
+def shot(label, chain, img=None, wh=(1295,872), cap=None):
     if img:
-        return f'<figure class="shot"><div class="win"><img src="{img}" alt="{label} trabajando con música real" width="1295" height="872" loading="lazy"></div></figure>'
+        fc=f'<figcaption class="shotcap">{cap}</figcaption>' if cap else ''
+        return f'<figure class="shot"><div class="win"><img src="{img}" alt="{label} trabajando con música real" width="{wh[0]}" height="{wh[1]}" loading="lazy"></div>{fc}</figure>'
     chips=''.join(f'<span style="--mc:{C[k]}">{n}</span>' for k,n in chain)
     note='<em class="pv">Aquí va la captura real del plugin</em>' if PREVIEW else ''
     return f'''<figure class="shot" aria-label="{label}">
@@ -76,20 +78,21 @@ MAS_MODS=[
  ('ext','Plugin externo','Hasta 4 plugins de otras marcas dentro de la cadena.','sumar una herramienta específica sin otra computadora.'),
 ]
 
-GAL=[('picos','Control de picos HARD → SOFT'),('eq','EQ dinámico con AUTO'),('transiente','Transiente / Tono en Mid'),('resonancias','Limpiar resonancias'),('suavizar','Suavizar agudos'),('deesser','De-esser por zona'),('aire','Aire'),('graves','Generador de graves'),('estereo','Estéreo'),('picos2','Control de picos al final')]
-def gallery():
-    items=''.join(f'<figure><img src="img/master-{k}.webp" alt="locoviniAUDIO MASTER, módulo {t}" width="1295" height="872" loading="lazy"><figcaption>{t}</figcaption></figure>' for k,t in GAL)
+GAL_MASTER=[('picos','Control de picos HARD → SOFT'),('eq','EQ dinámico con AUTO'),('transiente','Transiente / Tono en Mid'),('resonancias','Limpiar resonancias'),('suavizar','Suavizar agudos'),('deesser','De-esser por zona'),('aire','Aire'),('graves','Generador de graves'),('estereo','Estéreo'),('picos2','Control de picos al final')]
+GAL_VOZ=[('picos','Picos: los golpes que pasan el techo, controlados'),('dinamica','Dinámica: frases (dorado) y palabras (morado) con sus tres umbrales'),('gate','Gate: baja poco entre frases y silencia entre bloques largos'),('respiraciones','Respiraciones: detectadas solas y menos presentes'),('sibilancia','Sibilancia: eses y plosivas marcadas una por una'),('boca','Ruidos de boca: cada chasquido marcado en verde'),('limpieza','Limpieza: ruido de fondo aprendido en las pausas')]
+def gallery(gid, prefix, items, plug, wh):
+    figs=''.join(f'<figure><img src="img/{prefix}-{k}.webp" alt="locoviniAUDIO {plug}, {t}" width="{wh[0]}" height="{wh[1]}" loading="lazy"><figcaption>{t}</figcaption></figure>' for k,t in items)
     return f'''<h3 class="subh2">Cada módulo, trabajando con música real</h3>
-<div class="gal" id="galeria" tabindex="0" aria-label="Capturas de los módulos del MASTER">{items}</div>
-<div class="galnav"><button type="button" data-d="-1" aria-label="Captura anterior">←</button><button type="button" data-d="1" aria-label="Captura siguiente">→</button></div>'''
+<div class="gal" id="{gid}" tabindex="0" aria-label="Capturas de los módulos de {plug}">{figs}</div>
+<div class="galnav" data-g="{gid}"><button type="button" data-d="-1" aria-label="Captura anterior">←</button><button type="button" data-d="1" aria-label="Captura siguiente">→</button></div>'''
 
 GALJS = r'''<script>
-(function(){var g=document.getElementById('galeria');if(!g)return;
-function mv(d){var w=g.querySelector('figure').getBoundingClientRect().width+14;g.scrollBy({left:d*w,behavior:'smooth'})}
-document.querySelectorAll('.galnav button').forEach(function(b){b.addEventListener('click',function(){mv(+b.dataset.d)})});
-g.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){mv(1);e.preventDefault()}if(e.key==='ArrowLeft'){mv(-1);e.preventDefault()}});})();
+(function(){function mv(g,d){var w=g.querySelector('figure').getBoundingClientRect().width+14;g.scrollBy({left:d*w,behavior:'smooth'})}
+document.querySelectorAll('.galnav').forEach(function(n){var g=document.getElementById(n.dataset.g);if(!g)return;
+n.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){mv(g,+b.dataset.d)})});
+g.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){mv(g,1);e.preventDefault()}if(e.key==='ArrowLeft'){mv(g,-1);e.preventDefault()}});});})();
 </script>'''
-prev_banner = '''<div class="pvbar"><div class="wrap"><b>Vista previa para revisar</b> · Todavía no está publicada en locoviniaudio.net. Los recuadros de captura se reemplazan por capturas reales de cada plugin.</div></div>''' if PREVIEW else ''
+prev_banner = '''<div class="pvbar"><div class="wrap"><b>Vista previa para revisar</b> · Todavía no está publicada en locoviniaudio.net. Las capturas del EQ todavía son un recuadro provisional.</div></div>''' if PREVIEW else ''
 
 extra_css='''
 .pvbar{background:var(--latte);color:var(--on-latte);font-size:14px}.pvbar .wrap{padding-block:10px}
@@ -129,6 +132,7 @@ extra_css='''
 .gal figure{flex:0 0 min(86%,720px);scroll-snap-align:start;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .gal img{display:block;width:100%;height:auto}
 .gal figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
+.shotcap{margin-top:10px;font-size:13.5px;color:var(--muted)}
 .galnav{display:flex;gap:8px;margin-top:12px}
 .galnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);font-size:18px;cursor:pointer}
 .galnav button:hover{border-color:var(--latte)}
@@ -239,13 +243,14 @@ html=f'''{head}<style>{css}{extra_css}</style>
         <ul class="pts">
           <li>Trabaja como extensión ARA: analiza la canción completa, no solo lo que está sonando.</li>
           <li>La voz sale siempre al mismo nivel promedio (−18 dB RMS donde hay voz).</li>
-          <li>Botón para comparar con la voz original al mismo volumen.</li>
+          <li>Bypass general al mismo volumen, para comparar con la voz original sin engañarse.</li>
         </ul>
       </div>
-      {shot('LOCOVINIAUDIO VOZ',[('pic','Picos'),('din','Dinámica'),('gate','Gate'),('des','Sibilancia'),('resp','Respiraciones'),('boca','Boca'),('ruido','Ruido')])}
+      {shot('locoviniAUDIO VOZ dentro de Cubase',[],'img/voz-cubase-ara.webp',(1511,812),'Dentro de Cubase: VOZ abierto en la zona inferior como extensión ARA, leyendo toda la toma.')}
     </div>
     <h3 class="subh2">Los módulos, en orden de la cadena</h3>
     <div class="mods">{mods(VOZ_MODS)}</div>
+    {gallery('gal-voz','voz',GAL_VOZ,'VOZ',(1440,726))}
     <h3 class="subh2">Datos técnicos</h3>
     {specs([('Uso','Estudio · edición de voces'),('Formato','Extensión ARA (VST3)'),('Sistema','Windows · Cubase'),('Salida','−18 dB RMS promedio'),('Estado','En desarrollo, en uso real')])}
   </div>
@@ -292,7 +297,7 @@ html=f'''{head}<style>{css}{extra_css}</style>
     </div>
     <h3 class="subh2">Los módulos, en orden de la cadena</h3>
     <div class="mods">{mods(MAS_MODS)}</div>
-    {gallery()}
+    {gallery('galeria','master',GAL_MASTER,'MASTER',(1295,872))}
     <h3 class="subh2">Datos técnicos</h3>
     {specs([('Uso','Bus máster en vivo'),('Formato','App independiente, VST3 y AU'),('Sistema','Mac y Windows'),('Latencia','0.5 ms (24 muestras)'),('Conexión','Inserto analógico del máster')])}
   </div>
