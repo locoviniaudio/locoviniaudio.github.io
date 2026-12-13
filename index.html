@@ -53,7 +53,21 @@ nav.links::-webkit-scrollbar{display:none}
 nav.links a{text-decoration:none;color:var(--muted);font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
 nav.links a:hover{color:var(--fg);background:var(--surface-2)}
 nav.links a.cta{color:var(--on-latte);background:var(--latte)}
-@media (max-width:720px){nav.links a:not(.cta){display:none}}
+@media (max-width:720px){nav.links a:not(.cta):not(.nuevo){display:none}}
+nav.links a.nuevo{color:var(--fg);border:1px solid var(--latte);position:relative}
+nav.links a.nuevo::after{content:"";position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--latte)}
+.novedad{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--latte);border-radius:16px;padding:12px 16px 12px 12px;margin:0 0 28px;max-width:560px;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .2s}
+.novedad:hover{transform:translateY(-2px)}
+.nv-img{position:relative;flex:none;width:112px;height:64px}
+.nv-img img{position:absolute;width:76px;height:auto;border-radius:6px;border:1px solid var(--line-strong);box-shadow:0 6px 14px rgba(0,0,0,.35);background:#0e0d0c}
+.nv-img img:nth-child(1){left:0;top:0;transform:rotate(-5deg)}
+.nv-img img:nth-child(2){right:0;top:2px;transform:rotate(5deg)}
+.nv-img img:nth-child(3){left:18px;bottom:-2px;z-index:2}
+.nv-txt{display:grid;gap:3px;font-size:15px;line-height:1.35;font-weight:600}
+.nv-txt b{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;color:var(--on-latte);background:var(--latte);border-radius:5px;padding:2px 7px;justify-self:start;font-weight:500}
+.nv-txt small{font-weight:400;color:var(--latte);font-size:14px}
+@media (max-width:440px){.brand span{display:none}nav.links a{padding:6px 11px}}
+@media (max-width:720px){.novedad{gap:12px;margin-bottom:22px}.nv-img{width:92px;height:56px}.nv-img img{width:62px}.nv-txt{font-size:14px}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -238,7 +252,7 @@ iframe.am{width:100%;height:175px;border:0;border-radius:10px;overflow:hidden;ba
       <a href="#proceso">Cómo trabajo</a>
       <a href="#trabajos">Trabajos</a>
       <a href="#escenarios">Escenarios</a>
-      <a href="/plugins/">Plugins</a>
+      <a class="nuevo" href="/plugins/">Plugins</a>
       <a class="cta" href="#contacto">Contacto</a>
     </nav>
     <button class="theme" type="button" id="tema" aria-label="Cambiar tema"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 10h14a0 0 0 0 1 0 0v2a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6v-2z"/><path d="M18 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-.6 1 .6 2 0 3M12 3c-.6 1 .6 2 0 3"/><path d="M3 21h16"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="lbl"></span></button>
@@ -249,6 +263,7 @@ iframe.am{width:100%;height:175px;border:0;border-radius:10px;overflow:hidden;ba
   <section class="hero">
     <div class="wrap">
       <div>
+        <a class="novedad" href="/plugins/"><span class="nv-img" aria-hidden="true"><img src="/plugins/img/mini/voz-dinamica.webp" alt=""><img src="/plugins/img/mini/master-eq.webp" alt=""><img src="/plugins/img/mini/eq-saturacion.webp" alt=""></span><span class="nv-txt"><b>NUEVO</b>Suite de plugins locoviniAUDIO: VOZ, EQ y MASTER<small>Conoce mis herramientas propias →</small></span></a>
         <p class="eyebrow">Mezcla · Masterización · Sonido en vivo</p>
         <h1>Pasión, innovación y compromiso <em>en cada proyecto</em></h1>
         <p class="lede">Soy Fernando Lituma, ingeniero de mezcla y masterización y operador de sonido en vivo desde Ecuador. Trabajo tu música hasta que suene como la imaginaste: soy la mejor herramienta para llegar a tu objetivo.</p>
