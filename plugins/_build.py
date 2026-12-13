@@ -18,13 +18,16 @@ head=head.replace('<title>locoviniAUDIO · Mezcla, masterización y sonido en vi
 
 C={'eq':'#c8a27c','din':'#c98a6b','sat':'#d9c27e','tt':'#6fa89a','res':'#e6e3dd','suav':'#b8a99a','des':'#a9a3c9','pic':'#c27f7f','aire':'#9cc3d5','gra':'#8f7fb8','est':'#7fa7c9','ext':'#8d8780','gate':'#88a86f','resp':'#9fc0a8','boca':'#d4a5a5','ruido':'#a7b5c4'}
 
-def mods(lst):
+def mods(lst, plug=''):
     out=[]
-    for key,name,what,use in lst:
+    for row in lst:
+        key,name,what,use=row[:4]; img=row[4] if len(row)>4 else None
+        th=(f'<button type="button" class="thumb" data-full="img/{img}.webp" data-cap="{plug} · {name}" aria-label="Ver captura grande de {name}"><img src="img/mini/{img}.webp" alt="{plug}, módulo {name}" loading="lazy"><span>Ver captura</span></button>') if img else ''
         out.append(f'''<article class="mod" style="--mc:{C[key]}">
   <h4><i></i>{name}</h4>
   <p>{what}</p>
   <p class="use"><b>En la práctica:</b> {use}</p>
+  {th}
 </article>''')
     return '\n'.join(out)
 
@@ -45,36 +48,36 @@ def shot(label, chain, img=None, wh=(1295,872), cap=None):
 </figure>'''
 
 EQ_MODS=[
- ('eq','EQ de precisión','Ecualizador limpio y transparente, sin color propio. Cada banda puede ser fija o dinámica, en fase natural, lineal o mixta.','recortar el “boom” de una guitarra solo cuando aparece, sin vaciar el resto de la interpretación.'),
- ('tt','Transiente / Tono','Separa el golpe (transiente) del cuerpo (tono) dentro de una banda y trabaja solo uno de los dos.','en guitarras de metal, bajar el tono entre 100 y 200 Hz y dejar intacto el ataque para no perder peso.'),
- ('sat','Saturación por banda','Realza y satura solo la zona elegida, con 10 tipos de saturación y calidad seleccionable.','dar brillo a una voz o a unos platos saturando en lugar de ecualizar, que suena más natural.'),
- ('res','Limpiar resonancias','Detecta y suaviza resonancias molestas mientras suena. Puede cortar solo en puntos específicos o en todo el espectro.','quitar el “silbido” de una voz o el anillo de una caja sin opacar el sonido.'),
+ ('eq','EQ de precisión','Ecualizador limpio y transparente, sin color propio. Cada banda puede ser fija o dinámica, en fase natural, lineal o mixta.','recortar el “boom” de una guitarra solo cuando aparece, sin vaciar el resto de la interpretación.','eq-eq'),
+ ('tt','Transiente / Tono','Separa el golpe (transiente) del cuerpo (tono) dentro de una banda y trabaja solo uno de los dos.','en guitarras de metal, bajar el tono entre 100 y 200 Hz y dejar intacto el ataque para no perder peso.','eq-transiente'),
+ ('sat','Saturación por banda','Realza y satura solo la zona elegida, con 10 tipos de saturación y calidad seleccionable.','dar brillo a una voz o a unos platos saturando en lugar de ecualizar, que suena más natural.','eq-saturacion'),
+ ('res','Limpiar resonancias','Detecta y suaviza resonancias molestas mientras suena. Puede cortar solo en puntos específicos o en todo el espectro.','quitar el “silbido” de una voz o el anillo de una caja sin opacar el sonido.','eq-resonancias'),
  ('suav','Suavizar agudos','Hace los agudos más dulces y menos ásperos, sin quitarles presencia.','platos o voces digitales que cansan el oído después de varias escuchas.'),
- ('des','De-esser','Controla las eses durante toda la interpretación, aunque cambien de lugar y de nivel.','voces que tienen eses suaves en una estrofa y cortantes en el coro.'),
- ('pic','Control de picos','Recorta solo los picos antes del resto de la cadena: limitador, clip suave, clip duro o clip + limitador.','evitar que un grito o un golpe dispare el compresor de más.'),
- ('tt','Transientes y sostenido','Controla el ataque y la cola de cada golpe.','acortar la cola del bombo en rock y metal para que la mezcla respire.'),
+ ('des','De-esser','Controla las eses durante toda la interpretación, aunque cambien de lugar y de nivel.','voces que tienen eses suaves en una estrofa y cortantes en el coro.','eq-deesser'),
+ ('pic','Control de picos','Recorta solo los picos antes del resto de la cadena: limitador, clip suave, clip duro o clip + limitador.','evitar que un grito o un golpe dispare el compresor de más.','eq-picos'),
+ ('tt','Transientes y sostenido','Controla el ataque y la cola de cada golpe.','acortar la cola del bombo en rock y metal para que la mezcla respire.','eq-sostenido'),
  ('aire','Aire','Agrega brillo sedoso arriba de la mezcla, en fase lineal, sin volverse estridente.','recuperar el aire que se perdió al controlar sibilancias y resonancias.'),
- ('ext','Plugin externo','Carga hasta 4 plugins de otras marcas dentro de la cadena, con buscador y favoritos.','meter una puerta de ruido o un compresor favorito sin salir de la misma ventana.'),
+ ('ext','Plugin externo','Carga hasta 4 plugins de otras marcas dentro de la cadena, con buscador y favoritos.','meter una puerta de ruido o un compresor favorito sin salir de la misma ventana.','eq-externo'),
 ]
 VOZ_MODS=[
- ('pic','Picos','Primer paso de la cadena: limitador o clip + limitador para domar los picos extremos.','voces muy dinámicas que gritan de golpe.'),
- ('din','Dinámica por frases y palabras','Nivela la voz con volumen, no con compresión, en dos niveles: frases y palabras. Tres umbrales (central, alto y bajo) y control de colas que decaen.','que el compresor de la mezcla trabaje poco y la voz conserve su interpretación, incluso los gritos.'),
- ('gate','Gate inteligente','Silencia donde no se canta, sin comerse las respiraciones ni cortar el final de las palabras.','limpiar los espacios entre estrofas de una grabación casera.'),
- ('des','Sibilancia y consonantes','Detecta y controla S, P, B y T que sobresalen.','plosivas y eses que molestan antes de entrar a la mezcla.'),
- ('resp','Respiraciones','Las encuentra solo y las deja menos presentes, sin borrarlas: una respiración natural es parte de la interpretación.','respiraciones que suenan más fuerte que la voz después de comprimir.'),
- ('boca','Ruidos de boca','Reduce chasquidos y ruidos de saliva.','voces grabadas muy cerca del micrófono.'),
- ('ruido','Limpieza de ruido de fondo','Limpia ruido de fondo y de sala de grabaciones no tan profesionales.','tomas hechas en casa que necesitan sonar de estudio.'),
+ ('pic','Picos','Primer paso de la cadena: limitador o clip + limitador para domar los picos extremos.','voces muy dinámicas que gritan de golpe.','voz-picos'),
+ ('din','Dinámica por frases y palabras','Nivela la voz con volumen, no con compresión, en dos niveles: frases y palabras. Tres umbrales (central, alto y bajo) y control de colas que decaen.','que el compresor de la mezcla trabaje poco y la voz conserve su interpretación, incluso los gritos.','voz-dinamica'),
+ ('gate','Gate inteligente','Silencia donde no se canta, sin comerse las respiraciones ni cortar el final de las palabras.','limpiar los espacios entre estrofas de una grabación casera.','voz-gate'),
+ ('des','Sibilancia y consonantes','Detecta y controla S, P, B y T que sobresalen.','plosivas y eses que molestan antes de entrar a la mezcla.','voz-sibilancia'),
+ ('resp','Respiraciones','Las encuentra solo y las deja menos presentes, sin borrarlas: una respiración natural es parte de la interpretación.','respiraciones que suenan más fuerte que la voz después de comprimir.','voz-respiraciones'),
+ ('boca','Ruidos de boca','Reduce chasquidos y ruidos de saliva.','voces grabadas muy cerca del micrófono.','voz-boca'),
+ ('ruido','Limpieza de ruido de fondo','Limpia ruido de fondo y de sala de grabaciones no tan profesionales.','tomas hechas en casa que necesitan sonar de estudio.','voz-limpieza'),
 ]
 MAS_MODS=[
- ('pic','Control de picos HARD → SOFT','Clip duro y clip suave en cadena, cada uno con su umbral, pensado para el máster en vivo.','ganar nivel en el PA controlando los golpes de bombo y caja.'),
- ('eq','EQ fijo, dinámico y saturación','Cada banda elige ser EQ normal, EQ dinámico (con AUTO que aprende la zona y recorta o realza) o saturación.','corregir la sala en tiempo real sin perseguir la mezcla con los faders.'),
- ('tt','Transiente / Tono','Baja solo el tono de una zona sin perder el golpe.','limpiar 400–500 Hz de toda la mezcla sin que pierda peso.'),
- ('res','Limpiar resonancias','Actúa en todo el espectro, con puntos donde puede trabajar más o menos.','resonancias de la sala o del sistema que aparecen en ciertas canciones.'),
- ('suav','Suavizar agudos','Agudos menos agresivos para el público.','sistemas brillantes o salas muy reflectivas.'),
- ('des','De-esser por zona','Controla las eses de toda la mezcla; se usa en el canal Mid.','voces que cortan en el PA aun con buen EQ por canal.'),
- ('aire','Aire','Brillo sedoso y suave al final de la cadena.','devolver claridad después de suavizar agudos.'),
- ('gra','Generador de graves','Dos modos: disparado por el bombo (PA con subs fuertes) o psicoacústico (PA pequeños sin mucho sub).','que el bombo se sienta en el pecho aunque el sistema sea limitado.'),
- ('est','Estéreo','Abre un poco la imagen estéreo sin perder el centro, con los graves siempre en mono y protección de fase.','que el público escuche las dos cajas del PA, no una mezcla “mono”.'),
+ ('pic','Control de picos HARD → SOFT','Clip duro y clip suave en cadena, cada uno con su umbral, pensado para el máster en vivo.','ganar nivel en el PA controlando los golpes de bombo y caja.','master-picos'),
+ ('eq','EQ fijo, dinámico y saturación','Cada banda elige ser EQ normal, EQ dinámico (con AUTO que aprende la zona y recorta o realza) o saturación.','corregir la sala en tiempo real sin perseguir la mezcla con los faders.','master-eq'),
+ ('tt','Transiente / Tono','Baja solo el tono de una zona sin perder el golpe.','limpiar 400–500 Hz de toda la mezcla sin que pierda peso.','master-transiente'),
+ ('res','Limpiar resonancias','Actúa en todo el espectro, con puntos donde puede trabajar más o menos.','resonancias de la sala o del sistema que aparecen en ciertas canciones.','master-resonancias'),
+ ('suav','Suavizar agudos','Agudos menos agresivos para el público.','sistemas brillantes o salas muy reflectivas.','master-suavizar'),
+ ('des','De-esser por zona','Controla las eses de toda la mezcla; se usa en el canal Mid.','voces que cortan en el PA aun con buen EQ por canal.','master-deesser'),
+ ('aire','Aire','Brillo sedoso y suave al final de la cadena.','devolver claridad después de suavizar agudos.','master-aire'),
+ ('gra','Generador de graves','Dos modos: disparado por el bombo (PA con subs fuertes) o psicoacústico (PA pequeños sin mucho sub).','que el bombo se sienta en el pecho aunque el sistema sea limitado.','master-graves'),
+ ('est','Estéreo','Abre un poco la imagen estéreo sin perder el centro, con los graves siempre en mono y protección de fase.','que el público escuche las dos cajas del PA, no una mezcla “mono”.','master-estereo'),
  ('ext','Plugin externo','Hasta 4 plugins de otras marcas dentro de la cadena.','sumar una herramienta específica sin otra computadora.'),
 ]
 
@@ -92,7 +95,15 @@ document.querySelectorAll('.galnav').forEach(function(n){var g=document.getEleme
 n.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){mv(g,+b.dataset.d)})});
 g.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){mv(g,1);e.preventDefault()}if(e.key==='ArrowLeft'){mv(g,-1);e.preventDefault()}});});})();
 </script>'''
-prev_banner = '''<div class="pvbar"><div class="wrap"><b>Vista previa para revisar</b> · Todavía no está publicada en locoviniaudio.net. Las capturas del EQ todavía son un recuadro provisional.</div></div>''' if PREVIEW else ''
+LBJS = r'''<dialog class="lb" id="lb"><img alt=""><p><span></span><button type="button" aria-label="Cerrar">Cerrar ✕</button></p></dialog>
+<script>
+(function(){var d=document.getElementById('lb');if(!d||!d.showModal)return;var im=d.querySelector('img'),cp=d.querySelector('span');
+function open(src,cap){im.src=src;im.alt=cap;cp.textContent=cap;d.showModal()}
+document.querySelectorAll('.thumb').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.full,b.dataset.cap)})});
+document.querySelectorAll('.win img,.collage img').forEach(function(i){i.style.cursor='zoom-in';i.addEventListener('click',function(){open(i.src,i.alt)})});
+d.addEventListener('click',function(e){if(e.target===d||e.target.tagName==='BUTTON')d.close()});})();
+</script>'''
+prev_banner = '''<div class="pvbar"><div class="wrap"><b>Vista previa para revisar</b> · Todavía no está publicada en locoviniaudio.net. Las capturas del EQ son de la versión que publicamos en Instagram (v1.11).</div></div>''' if PREVIEW else ''
 
 extra_css='''
 .pvbar{background:var(--latte);color:var(--on-latte);font-size:14px}.pvbar .wrap{padding-block:10px}
@@ -132,6 +143,29 @@ extra_css='''
 .gal figure{flex:0 0 min(86%,720px);scroll-snap-align:start;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .gal img{display:block;width:100%;height:auto}
 .gal figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.collage{position:relative;aspect-ratio:1.25;width:100%}
+.collage figure{position:absolute;margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.45);background:#0e0d0c}
+.collage img{display:block;width:100%;height:auto}
+.collage figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--f-display);font-size:12px;letter-spacing:.16em;padding:4px 9px;border-radius:6px;background:rgba(14,13,12,.82);color:#f2ede6;border:1px solid rgba(242,237,230,.18)}
+.collage .c1{width:72%;left:0;top:0;transform:rotate(-2deg)}
+.collage .c2{width:64%;right:0;top:10%;transform:rotate(2deg)}
+.collage .c3{width:70%;left:14%;bottom:0;z-index:2}
+.collage .c2 figcaption{left:auto;right:10px;top:10px;bottom:auto}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.collage{max-width:560px;margin-top:30px}}
+@media (max-width:560px){.status{font-size:10.5px;letter-spacing:.06em;max-width:100%}}
+.pcard .pimg{display:block;width:calc(100% + 48px);margin:-24px -24px 6px;aspect-ratio:16/9;object-fit:cover;object-position:left top;border-bottom:1px solid var(--line)}
+.thumb{display:block;position:relative;margin-top:6px;padding:0;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:#0e0d0c;cursor:zoom-in;width:100%}
+.thumb img{display:block;width:100%;height:auto;transition:transform .3s}
+.thumb:hover img{transform:scale(1.03)}
+.thumb:hover{border-color:var(--mc)}
+.thumb span{position:absolute;right:8px;bottom:8px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;background:rgba(14,13,12,.85);color:#f2ede6}
+.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+.lb::backdrop{background:rgba(0,0,0,.86)}
+.lb img{display:block;max-width:96vw;max-height:86vh;border-radius:10px}
+.lb p{color:#f2ede6;font-size:14px;margin:10px 2px 0;display:flex;justify-content:space-between;gap:12px}
+.lb button{background:none;border:1px solid rgba(242,237,230,.3);color:#f2ede6;border-radius:8px;padding:2px 10px;cursor:pointer;font:inherit}
+.win img{cursor:zoom-in}
 .shotcap{margin-top:10px;font-size:13.5px;color:var(--muted)}
 .galnav{display:flex;gap:8px;margin-top:12px}
 .galnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);font-size:18px;cursor:pointer}
@@ -193,7 +227,11 @@ html=f'''{head}<style>{css}{extra_css}</style>
       </div>
       <span class="status">En desarrollo · en uso real en estudio y en vivo</span>
     </div>
-    <div class="mark" aria-hidden="true">{logo}</div>
+    <div class="collage" aria-label="Capturas de los tres plugins">
+      <figure class="c1"><img src="img/voz-dinamica.webp" alt="locoviniAUDIO VOZ" width="1440" height="726"><figcaption>VOZ</figcaption></figure>
+      <figure class="c2"><img src="img/master-eq.webp" alt="locoviniAUDIO MASTER" width="1295" height="872"><figcaption>MASTER</figcaption></figure>
+      <figure class="c3"><img src="img/eq-saturacion.webp" alt="locoviniAUDIO EQ" width="980" height="654"><figcaption>EQ</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -226,9 +264,9 @@ html=f'''{head}<style>{css}{extra_css}</style>
       <p>Una para preparar la voz, otra para mezclar y masterizar, y otra para el máster de los conciertos.</p>
     </div>
     <div class="trio">
-      <a class="pcard" href="#voz"><span class="tag">Paso 1 · Estudio</span><h3>VOZ<small>Preparar voces antes de mezclar</small></h3><p>Nivela, limpia y ordena la voz leyendo toda la toma, para que llegue a la mezcla lista para trabajar.</p><span class="go">Ver los 7 módulos →</span></a>
-      <a class="pcard" href="#eq"><span class="tag">Paso 2 · Estudio</span><h3>EQ<small>Mezcla y masterización</small></h3><p>La “navaja suiza” de mezcla: ecualización, dinámica, saturación, resonancias y más, en una cadena modular.</p><span class="go">Ver los 10 módulos →</span></a>
-      <a class="pcard" href="#master"><span class="tag">En vivo</span><h3>MASTER<small>Bus máster de conciertos</small></h3><p>Lo que las consolas no traen, en el inserto del máster, con latencia casi nula. Funciona incluso sin computadora con DAW.</p><span class="go">Ver los 10 módulos →</span></a>
+      <a class="pcard" href="#voz"><img class="pimg" src="img/mini/voz-gate.webp" alt="locoviniAUDIO VOZ, módulo Gate" loading="lazy"><span class="tag">Paso 1 · Estudio</span><h3>VOZ<small>Preparar voces antes de mezclar</small></h3><p>Nivela, limpia y ordena la voz leyendo toda la toma, para que llegue a la mezcla lista para trabajar.</p><span class="go">Ver los 7 módulos →</span></a>
+      <a class="pcard" href="#eq"><img class="pimg" src="img/mini/eq-transiente.webp" alt="locoviniAUDIO EQ, módulo Transiente / Tono" loading="lazy"><span class="tag">Paso 2 · Estudio</span><h3>EQ<small>Mezcla y masterización</small></h3><p>La “navaja suiza” de mezcla: ecualización, dinámica, saturación, resonancias y más, en una cadena modular.</p><span class="go">Ver los 10 módulos →</span></a>
+      <a class="pcard" href="#master"><img class="pimg" src="img/mini/master-estereo.webp" alt="locoviniAUDIO MASTER, módulo Estéreo" loading="lazy"><span class="tag">En vivo</span><h3>MASTER<small>Bus máster de conciertos</small></h3><p>Lo que las consolas no traen, en el inserto del máster, con latencia casi nula. Funciona incluso sin computadora con DAW.</p><span class="go">Ver los 10 módulos →</span></a>
     </div>
   </div>
 </section>
@@ -249,8 +287,7 @@ html=f'''{head}<style>{css}{extra_css}</style>
       {shot('locoviniAUDIO VOZ dentro de Cubase',[],'img/voz-cubase-ara.webp',(1511,812),'Dentro de Cubase: VOZ abierto en la zona inferior como extensión ARA, leyendo toda la toma.')}
     </div>
     <h3 class="subh2">Los módulos, en orden de la cadena</h3>
-    <div class="mods">{mods(VOZ_MODS)}</div>
-    {gallery('gal-voz','voz',GAL_VOZ,'VOZ',(1440,726))}
+    <div class="mods">{mods(VOZ_MODS,'VOZ')}</div>
     <h3 class="subh2">Datos técnicos</h3>
     {specs([('Uso','Estudio · edición de voces'),('Formato','Extensión ARA (VST3)'),('Sistema','Windows · Cubase'),('Salida','−18 dB RMS promedio'),('Estado','En desarrollo, en uso real')])}
   </div>
@@ -270,10 +307,10 @@ html=f'''{head}<style>{css}{extra_css}</style>
           <li>Filtros pasa altos y pasa bajos rápidos, fuera de las bandas.</li>
         </ul>
       </div>
-      {shot('LOCOVINIAUDIO EQ',[('eq','EQ'),('tt','Transiente/Tono'),('res','Resonancias'),('sat','Saturación'),('des','De-esser'),('aire','Aire')])}
+      {shot('locoviniAUDIO EQ',[],'img/eq-eq.webp',(980,654),'La cadena modular arriba: cada módulo con su color, en el orden que yo elijo.')}
     </div>
     <h3 class="subh2">Los módulos</h3>
-    <div class="mods">{mods(EQ_MODS)}</div>
+    <div class="mods">{mods(EQ_MODS,'EQ')}</div>
     <h3 class="subh2">Datos técnicos</h3>
     {specs([('Uso','Mezcla y masterización'),('Formato','VST3'),('Sistema','Windows · Cubase'),('Fase','Natural, lineal o mixta'),('Estado','En uso en mezclas reales')])}
   </div>
@@ -293,11 +330,10 @@ html=f'''{head}<style>{css}{extra_css}</style>
           <li>Si la interfaz de audio se desconecta, la salida se silencia sola.</li>
         </ul>
       </div>
-      {shot('locoviniAUDIO MASTER',[],'img/master-eq.webp')}
+      {shot('locoviniAUDIO MASTER',[],'img/master-graves.webp',(1295,872),'Generador de graves: el bombo se siente aunque el sistema sea limitado.')}
     </div>
     <h3 class="subh2">Los módulos, en orden de la cadena</h3>
-    <div class="mods">{mods(MAS_MODS)}</div>
-    {gallery('galeria','master',GAL_MASTER,'MASTER',(1295,872))}
+    <div class="mods">{mods(MAS_MODS,'MASTER')}</div>
     <h3 class="subh2">Datos técnicos</h3>
     {specs([('Uso','Bus máster en vivo'),('Formato','App independiente, VST3 y AU'),('Sistema','Mac y Windows'),('Latencia','0.5 ms (24 muestras)'),('Conexión','Inserto analógico del máster')])}
   </div>
@@ -341,7 +377,7 @@ html=f'''{head}<style>{css}{extra_css}</style>
   </div>
 </footer>
 {script}
-{GALJS}
+{LBJS}
 </body>
 </html>'''
 out=sys.argv[2]

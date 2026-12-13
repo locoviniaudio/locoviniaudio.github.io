@@ -18,6 +18,11 @@ Estado al 13/12/2026, 11:50 (Ecuador). Rama `plugins-borrador`, todavía SIN pub
 - En `index.html` (inicio) ya están "Plugins" en el menú y el bloque corto antes de "Trayectoria".
 - Siguiente: Fernando abre el EQ en otra sesión de Cubase y Claude saca las capturas del EQ.
 
+## Avance 13/12/2026, 16:25
+- Página rehecha con muchas capturas (pedido de Fernando): portada con collage de VOZ, EQ y MASTER; foto en cada tarjeta de la suite; miniatura en CADA módulo (recorte de la parte que lo distingue, carpeta img/mini) que abre la captura grande en un visor; se quitaron las galerías.
+- Capturas del EQ: recortadas de la publicación de Instagram del 30/11 (v1.11), img/eq-*.webp. Suavizar agudos y Aire del EQ no tienen captura. Plugin externo del MASTER tampoco.
+- Vista previa actualizada; Fernando la está revisando. NO publicar hasta que él apruebe.
+
 ## Falta
 1. Capturas en la PC del estudio (Cubase, con una sesión real): una por módulo de VOZ (Picos, Dinámica, Gate, Sibilancia, Respiraciones, Ruidos de boca, Limpieza de ruido) y de los módulos del EQ. Hacer galerías como la del MASTER (lista GAL en `_build.py`) y reemplazar los recuadros de VOZ y EQ (función `shot`, parámetro img).
 2. Agregar "Plugins" (/plugins/) al menú y un bloque corto en la página de inicio (`index.html`).
