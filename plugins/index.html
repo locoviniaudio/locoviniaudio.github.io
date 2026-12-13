@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEUSEhLy8O0AAADHoXzs6ubi1MVYV1ZLSkmIh4XY1dMoJyZramk4NjSYl5XLyMSrqabm4t24tbJnWUl6eXfTxriLcVgSEhIRERGinZepimrEvbYRERETExNIPDESEhJQRz0RERHLqIYRERElIh0hHht8ZU+CenGioJ7TtpmEbFSCgX+9mXbCnXkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFL8QAAAAAQHRSTlP+/wD/////////////////////////0I3///85FP9G/7f/cP////////////8AAAAAAAAAAAAAAAAAAAAAAAAAB7Tm+AAAAslJREFUeNq1l+mWoyAQhXFYBHejbRJNZ51eZnn/5xsQIYCYGD1zf/TJ0eKDugXYBX5IddsGvKDmehgGgv7v8aXRUlsDsAWL1CnAGSzUUQK2YLE6ATguHw+aAwc0KwDcSdCBVToAw4FbMnOUEXcF9wxuf+DGDf35sRmP38M3/dus4DuEezf2A8KT++wGIbzb+ATwBserikyAqdPlsgrQBlwofA5ILpeLD0BzjGv6HPAlJgriMSAVgJQ8BdAdxjj1AHpwQJcD5q6A9RPlHg92dT3Hg8kVoLUpzPVgMoXVgAJxFZW15/IM45bOBOQlxlluVSGhLcZlGllxNSuKgqWzyrhhuCgwS0ZxOK9meUBKnkJWRos3Uph6UsiEWcXXrI1EmAh2UphcQS7AmRUc5jWvQj5Ooaaem85zI8XSF3sFFROrIssB01fafwDIKtDIueoh/Ov/Xvzav9sPvPuA76/9aeYXyLsTfRJThL18KTgbSUYKqI4OEQWRvE/s5fpSSLI+kPGjGihCKAaG8pgWxArmJ4+V1i6QE2WJiDcAQQaiUhbNPKjJ7vv701iAjomoACkA6Zdk0KdupGGVmAx5uACQyAAU+wFU+RTLH2MAP9PyjT4/JwgT2z1UcfcGEQNQqNJLOFPwRKFi9YKwwAdAjk/IuUqHWXfRkEeGpgA61TYauYdinQd4ANDhxCl+ncT3OrmAwP4emFtCJ2U9fggwLONv8fDT3qtPALpon7qw1D4tzwDaS1X81imOW8ZgfOhDXfBMucf0TRK5OzFARS8mlXH9HkxDqXYvomVZ81eMoRHAozYS9WNEuzcYo2UeZ6/EEMO9GAUewPkBoA9J1d6LfW8b/v86r/pIZJBYXyXE3UuqitoSHQfvGFapA2t6Lp4B75kOa5qmo2j7ujU9V994Lm78zqr17RbPr5rvwwInm6PRvXPE9fyKmc22Gwb+A18tKn4XUH/cAAAAAElFTkSuQmCC">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Suite locoviniAUDIO: EQ, VOZ y MASTER, las herramientas propias que Fernando Lituma creó para mezclar, masterizar y hacer sonido en vivo a su manera.">
+<meta property="og:title" content="Suite de plugins locoviniAUDIO">
+<meta property="og:description" content="EQ, VOZ y MASTER: herramientas propias, hechas desde la mezcla real y el escenario.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://locoviniaudio.net/plugins/">
+<meta name="theme-color" content="#121212">
+<script>try{var t=localStorage.getItem('lva-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Suite de plugins locoviniAUDIO · EQ, VOZ y MASTER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Concepto: el estudio de noche visto como una consola. Cifras como lecturas de medidor, cada sección como un canal, faders latte como único acento. Oscuro principal, capuchino claro. */
+:root{
+  --bg:#121212; --surface:#1a1a19; --surface-2:#232220; --line:#2f2d2a; --line-strong:#45423d;
+  --fg:#f2f0ed; --muted:#a19d96; --faint:#6f6b66;
+  --latte:#c8a27c; --on-latte:#1a1612; --glow:rgba(200,162,124,.16);
+  --ink:#f2f0ed; --fader:#b39a82;
+  --f-display:"Michroma","Eurostile","Arial Black",sans-serif;
+  --f-body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f7f3ee; --surface:#ffffff; --surface-2:#efe8df; --line:#e3d9cc; --line-strong:#cbbfae;
+  --fg:#1a1a1a; --muted:#625d56; --faint:#9a938a;
+  --latte:#a67c52; --on-latte:#ffffff; --glow:rgba(166,124,82,.14);
+  --ink:#1a1a1a; --fader:#9a8064; color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--latte);outline-offset:3px;border-radius:4px}
+
+/* barra */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand svg{width:34px;height:auto}
+.brand span{font-family:var(--f-display);font-size:11px;letter-spacing:.18em}
+nav.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{text-decoration:none;color:var(--muted);font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav.links a:hover{color:var(--fg);background:var(--surface-2)}
+nav.links a.cta{color:var(--on-latte);background:var(--latte)}
+@media (max-width:720px){nav.links a:not(.cta){display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(50% 50% at 70% 40%,var(--glow),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-block:72px 64px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--latte);margin:0 0 18px}
+.hero h1{font-family:var(--f-display);font-size:clamp(30px,5.4vw,56px);line-height:1.12;letter-spacing:.02em}
+.hero h1 em{font-style:normal;color:var(--latte)}
+.hero p.lede{color:var(--muted);font-size:clamp(16px,1.6vw,18px);max-width:52ch;margin:22px 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;padding:13px 20px;border-radius:12px;border:1px solid var(--line-strong);color:var(--fg);background:var(--surface);cursor:pointer}
+.btn:hover{border-color:var(--latte)}
+.btn.pri{background:var(--latte);border-color:var(--latte);color:var(--on-latte)}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn svg{width:18px;height:18px;flex:none}
+.hero .mark{justify-self:center;width:min(320px,70vw)}
+.hero .mark svg{width:100%;height:auto;display:block}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-block:48px}.hero .mark{order:-1;width:min(180px,46vw);justify-self:start}}
+
+/* medidores */
+.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.meters .m{padding:26px 20px;border-left:1px solid var(--line);display:grid;gap:6px;min-width:0}
+.meters .m:first-child{border-left:0}
+.meters b{font-family:var(--f-mono);font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1;color:var(--fg);letter-spacing:-.01em}
+.meters b small{font-size:.5em;color:var(--latte);margin-left:2px}
+.meters span{font-size:13px;color:var(--muted);line-height:1.4}
+.meters .led{display:flex;gap:3px;margin-bottom:6px}
+.meters .led i{width:10px;height:4px;border-radius:1px;background:var(--line-strong)}
+.meters .led i.on{background:var(--latte)}
+@media (max-width:720px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}.meters .m:nth-child(3){border-left:0}.meters .m:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* secciones */
+section.sec{padding-block:80px;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.sec-head h2{font-family:var(--f-display);font-size:clamp(22px,3vw,32px);letter-spacing:.03em;line-height:1.2}
+.sec-head p{margin:0;color:var(--muted);max-width:56ch}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--latte);display:block;margin-bottom:14px}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr}section.sec{padding-block:56px}}
+
+/* servicios */
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.svc{background:var(--surface);padding:26px 22px 28px;display:grid;gap:12px;align-content:start;min-width:0}
+.svc .ch{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--faint)}
+.svc h3{font-size:19px;font-weight:600}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+.svc ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.svc li{display:flex;gap:8px}
+.svc li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--latte);margin-top:9px;flex:none}
+@media (max-width:960px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.services{grid-template-columns:1fr}}
+
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:8px;align-content:start}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--f-mono);font-size:13px;color:var(--latte)}
+.steps h3{font-size:17px;font-weight:600}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.steps li.key{border-color:var(--latte);background:linear-gradient(180deg,var(--glow),transparent 70%),var(--surface)}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* discografía */
+.disc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.rec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:6px;align-content:start;min-width:0}
+.rec .who{font-weight:600;font-size:17px}
+.rec .what{color:var(--muted);font-size:15px}
+.rec .role{justify-self:start;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--latte);border:1px solid color-mix(in srgb,var(--latte) 40%,transparent);border-radius:999px;padding:2px 9px;margin-top:6px}
+.verify{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
+.verify+.verify{margin-top:12px}
+.verify span{color:var(--muted);font-size:14px;margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface)}
+.chip:hover{border-color:var(--latte)}
+.chip svg{width:14px;height:14px}
+
+/* escenarios */
+.stages{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.stage{display:grid;grid-template-columns:72px minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr);gap:16px;align-items:baseline;padding:14px 20px;border-top:1px solid var(--line)}
+.stage:first-child{border-top:0}
+.stage .y{font-family:var(--f-mono);font-size:13px;color:var(--faint)}
+.stage .a{font-weight:600}
+.stage .a small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.stage .p{color:var(--muted);font-size:14px}
+.stage .r{font-family:var(--f-mono);font-size:12px;color:var(--latte);text-align:right}
+@media (max-width:720px){.stage{grid-template-columns:56px minmax(0,1fr);gap:2px 12px}.stage .p,.stage .r{grid-column:2;text-align:left}}
+
+/* trayectoria */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
+.about p{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.about p strong{color:var(--fg);font-weight:600}
+.facts{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:6px 22px}
+.facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.facts dd{margin:0;font-size:15px}
+@media (max-width:820px){.about{grid-template-columns:1fr}.facts div{grid-template-columns:1fr;gap:2px}}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-family:var(--f-display);font-size:clamp(24px,3.6vw,38px);line-height:1.2;letter-spacing:.02em}
+.contact p{color:var(--muted);max-width:48ch}
+.cards{display:grid;gap:10px}
+.ccard{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+a.ccard:hover{border-color:var(--latte)}
+.ccard .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);color:var(--latte);flex:none}
+.ccard .ic svg{width:20px;height:20px}
+.ccard b{display:block;font-weight:600}
+.ccard small{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.ccard.wa{border-color:var(--latte)}
+.ccard .go{margin-left:auto;color:var(--faint)}
+@media (max-width:820px){.contact{grid-template-columns:1fr}}
+
+footer{padding-block:32px 48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;color:var(--faint);font-size:13px}
+footer .quote{font-family:var(--f-display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* animación del logo */
+@media (prefers-reduced-motion: no-preference){
+  .cap{transform-box:view-box}
+  .c0{animation:f0 6.5s ease-in-out infinite alternate}
+  .c1{animation:f1 5.5s ease-in-out infinite alternate}
+  .c2{animation:f2 8s ease-in-out infinite alternate}
+  @keyframes f0{from{transform:translateY(0)}to{transform:translateY(40px)}}
+  @keyframes f1{from{transform:translateY(0)}to{transform:translateY(-100px)}}
+  @keyframes f2{from{transform:translateY(0)}to{transform:translateY(45px)}}
+}
+
+/* enlaces de escucha */
+.disc{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:720px){.disc{grid-template-columns:1fr}}
+.disc.one{grid-template-columns:minmax(0,1fr);margin-top:12px}
+.disc.one .lks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px}
+.rec{gap:14px}
+.rec-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.rec .role{margin-top:0}
+.rec .note{margin:-6px 0 0;color:var(--muted);font-size:14px}
+.lks{display:grid;gap:8px}
+.lk,.sg{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:10px 12px;min-width:0;transition:border-color .2s}
+.lk:hover,.sg:hover{border-color:var(--latte)}
+.lk-ic,.sg-ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--bg);color:var(--latte);flex:none}
+.lk-ic svg,.sg-ic svg{width:17px;height:17px}
+.lk-t,.sg-t{display:grid;min-width:0;line-height:1.35}
+.lk-t b,.sg-t b{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.lk-t small,.sg-t small{color:var(--muted);font-size:12.5px}
+.sg-t span{font-size:14px;color:var(--fg);opacity:.85}
+.sg-t small{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--latte);margin-top:3px}
+.lk-go{margin-left:auto;color:var(--faint);flex:none}
+.lk-go svg{width:15px;height:15px}
+.subh{font-family:var(--f-display);font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin:44px 0 16px;display:flex;align-items:center;gap:14px}
+.subh::after{content:"";flex:1;height:1px;background:var(--line)}
+.singles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sg{background:var(--surface);border-color:var(--line);padding:14px}
+@media (max-width:900px){.singles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.singles{grid-template-columns:1fr}}
+
+.singles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+@media (max-width:760px){.singles{grid-template-columns:1fr!important}}
+article.sg{display:grid;gap:12px;align-items:stretch;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+article.sg:hover{border-color:var(--line)}
+.sg-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px}
+.sg-r{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--latte)}
+iframe.am{width:100%;height:175px;border:0;border-radius:10px;overflow:hidden;background:var(--surface-2);display:block}
+.sg-open{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none}
+.sg-open:hover{color:var(--latte)}
+.sg-open svg{width:13px;height:13px}
+
+/* selector de tema */
+.theme{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;flex:none}
+.theme:hover{border-color:var(--latte)}
+.theme svg{width:16px;height:16px;color:var(--latte)}
+.theme .moon{display:none}
+:root[data-theme="light"] .theme .sun{display:none}
+:root[data-theme="light"] .theme .moon{display:block}
+@media (max-width:720px){.theme .lbl{display:none}.theme{padding:7px}}
+
+.pvbar{background:var(--latte);color:var(--on-latte);font-size:14px}.pvbar .wrap{padding-block:10px}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;margin-top:22px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fb37a;box-shadow:0 0 0 4px rgba(127,179,122,.18)}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.why div{background:var(--surface);padding:24px 22px;display:grid;gap:10px;align-content:start}
+.why b{font-size:17px;font-weight:600}.why p{margin:0;color:var(--muted);font-size:15px}
+.why .n{font-family:var(--f-mono);font-size:12px;color:var(--latte)}
+@media (max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.why{grid-template-columns:1fr}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pcard{display:grid;gap:12px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden}
+.pcard:hover{border-color:var(--latte)}
+.pcard .tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.pcard h3{font-family:var(--f-display);font-size:20px;letter-spacing:.06em}.pcard h3 small{display:block;font-family:var(--f-body);font-size:13px;letter-spacing:0;color:var(--latte);margin-top:6px}
+.pcard p{margin:0;color:var(--muted);font-size:15px}
+.pcard .go{font-size:14px;color:var(--latte);margin-top:4px}
+@media (max-width:860px){.trio{grid-template-columns:1fr}}
+.plug{padding-block:80px;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.plug-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-bottom:36px}
+.plug-h h2{font-family:var(--f-display);font-size:clamp(24px,3.4vw,36px);letter-spacing:.04em;line-height:1.15}
+.plug-h h2 span{color:var(--latte)}
+.plug-h .lede{color:var(--muted);margin:16px 0 0;max-width:56ch}
+.pts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
+.pts li{display:flex;gap:10px}.pts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--latte);margin-top:9px;flex:none}
+@media (max-width:860px){.plug-h{grid-template-columns:1fr}}
+.shot{margin:0}
+.win{position:relative;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.win .tb{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.win .tb i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
+.win .tb span{margin-left:8px;font-family:var(--f-display);font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.win .chain{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+.win .chain span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;border:1px solid color-mix(in srgb,var(--mc) 55%,transparent);color:var(--fg);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.win .curve{display:block;width:100%;height:150px}
+.win img{display:block;width:100%;height:auto}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(86%,720px);scroll-snap-align:start;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gal img{display:block;width:100%;height:auto}
+.gal figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
+.galnav{display:flex;gap:8px;margin-top:12px}
+.galnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);font-size:18px;cursor:pointer}
+.galnav button:hover{border-color:var(--latte)}
+.win .pv{position:absolute;right:12px;bottom:10px;font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--on-latte);background:var(--latte);padding:3px 8px;border-radius:6px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.mod{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--mc);border-radius:14px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.mod h4{margin:0;font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}
+.mod h4 i{width:10px;height:10px;border-radius:3px;background:var(--mc);flex:none}
+.mod p{margin:0;color:var(--muted);font-size:14.5px}
+.mod .use{color:var(--fg);opacity:.88;font-size:14px}.mod .use b{color:var(--latte);font-weight:600}
+.subh2{font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--latte);margin:40px 0 16px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0}
+.specs div{background:var(--surface);padding:14px 18px}
+.specs dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.specs dd{margin:4px 0 0;font-size:15px}
+.allm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.allm span{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface)}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--latte);font-family:var(--f-mono)}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin:10px 0 0}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="locoviniAUDIO, volver al inicio"><svg viewBox="40 80 1245 1040" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="locoviniAUDIO"><g fill="var(--fader)"><rect x="208" y="103" width="67" height="538" rx="33.5"/><rect x="627" y="116" width="67" height="705" rx="33.5"/><rect x="1065" y="103" width="67" height="538" rx="33.5"/></g><g fill="var(--ink)" fill-rule="evenodd"><path class="cap c0" d="M296.6 532.3C304.0 528.3 309.9 520.6 310.3 514.2L310.5 511.5L241.3 511.3C197.1 511.2 171.8 511.4 171.5 512.1C171.1 512.6 171.6 515.2 172.4 517.8C174.9 525.2 181.7 531.5 190.0 534.1C191.4 534.5 215.0 534.8 242.5 534.7C291.7 534.5 292.6 534.5 296.6 532.3ZM291.8 502.2L311.0 501.9L311.0 491.6L311.0 481.3L276.0 480.5C256.8 480.1 225.3 480.1 206.0 480.5L171.0 481.3L171.0 491.6L171.0 502.0L189.8 502.3C213.4 502.7 266.6 502.6 291.8 502.2ZM311.0 459.5L311.0 447.0L241.0 447.0L171.0 447.0L171.0 459.5L171.0 472.0L241.0 471.9L311.0 471.9L311.0 459.5ZM310.8 426.8L310.5 415.5L241.0 415.5L171.5 415.5L171.2 426.8L170.9 438.0L241.0 438.0L311.1 438.0L310.8 426.8ZM291.8 406.2L311.0 405.9L310.8 364.2L310.5 322.5L242.0 322.4C204.3 322.4 172.9 322.6 172.2 322.8C171.3 323.1 171.0 332.4 171.0 364.6L171.0 406.0L189.8 406.3C213.4 406.7 266.6 406.6 291.8 406.2ZM310.8 302.8L311.1 292.0L241.0 292.0L171.0 292.0L171.0 302.4C171.0 309.1 171.4 313.0 172.1 313.2C172.7 313.4 204.1 313.5 241.8 313.5L310.5 313.5L310.8 302.8ZM311.0 270.5L311.0 258.0L241.0 258.0L171.0 258.0L171.0 270.5L171.0 283.0L241.0 283.0L311.0 283.0L311.0 270.5ZM293.2 249.1L311.0 249.0L311.0 238.1L311.0 227.3L276.5 226.5C257.5 226.1 226.0 226.1 206.5 226.5L171.0 227.3L171.0 238.1L171.0 249.0L221.8 249.2C249.7 249.4 273.2 249.4 274.0 249.3C274.8 249.2 283.5 249.1 293.2 249.1ZM310.4 214.4C310.1 207.7 303.6 199.0 296.1 195.3C292.8 193.6 288.5 193.5 242.1 193.2L191.8 192.9L186.6 195.3C183.7 196.6 179.7 199.5 177.7 201.6C173.5 206.0 169.8 215.6 171.8 216.8C172.4 217.2 203.9 217.5 241.7 217.5L310.5 217.5L310.4 214.4Z"/><path class="cap c1" d="M715.5 731.3C722.3 727.7 727.7 720.8 729.3 713.9L730.0 711.2L694.4 710.5C663.9 709.9 591.2 710.6 590.2 711.5C589.3 712.3 591.4 718.2 594.0 722.3C597.1 727.2 602.5 731.2 608.1 732.9C610.2 733.5 631.1 733.8 661.5 733.7C710.7 733.5 711.6 733.5 715.5 731.3ZM726.2 701.0L730.0 701.0L730.0 690.5L730.0 680.0L725.2 680.0C722.6 680.0 699.8 679.8 674.5 679.6C649.2 679.4 619.8 679.5 609.2 679.7L590.0 680.1L590.0 690.5L590.0 701.0L608.8 701.3C619.1 701.5 648.9 701.5 675.0 701.4C701.1 701.2 724.2 701.0 726.2 701.0ZM730.0 658.5L730.0 646.0L660.0 646.0L590.0 646.0L590.0 658.5L590.0 671.0L660.0 671.0L730.0 671.0L730.0 658.5ZM730.0 626.1L730.0 615.2L693.2 614.5C673.0 614.1 645.9 614.0 633.0 614.4C620.1 614.7 605.1 615.0 599.8 615.0L590.0 615.0L590.0 626.0L590.0 637.0L660.0 637.0L730.0 637.0L730.0 626.1ZM701.3 605.4L730.0 604.7L729.8 563.1L729.5 521.5L660.0 521.5L590.5 521.5L590.2 563.2L590.0 605.0L607.2 605.2C655.1 606.0 674.9 606.0 701.3 605.4ZM729.8 501.8L730.1 491.0L660.0 491.0L590.0 491.0L590.0 501.3C590.0 507.0 590.3 512.0 590.7 512.3C591.0 512.7 622.4 512.9 660.4 512.7L729.5 512.5L729.8 501.8ZM730.0 469.5L730.0 457.0L660.0 457.0L590.0 457.0L590.0 469.5L590.0 482.0L660.0 482.0L730.0 482.0L730.0 469.5ZM725.2 448.0L730.0 448.0L730.0 437.0L730.0 426.1L710.8 425.7C700.2 425.5 671.5 425.4 647.0 425.6C622.5 425.8 599.7 426.0 596.2 426.0L590.0 426.0L590.0 437.0L590.0 448.0L608.8 448.3C619.1 448.5 648.4 448.5 674.0 448.4C699.6 448.2 722.6 448.0 725.2 448.0ZM729.2 413.2C728.7 406.5 722.9 398.7 715.5 394.7C711.6 392.5 710.6 392.5 662.0 392.2C607.4 391.9 606.7 392.0 599.0 398.1C593.5 402.5 588.6 412.9 590.5 416.0C590.9 416.6 614.2 416.9 660.3 416.7L729.5 416.5L729.2 413.2Z"/><path class="cap c2" d="M1153.2 552.7C1160.6 549.1 1167.0 540.4 1167.0 534.0C1167.0 532.0 1166.7 532.0 1097.1 532.0L1027.2 532.0L1027.9 535.2C1030.3 545.4 1037.7 553.0 1047.1 555.0C1049.5 555.4 1073.1 555.8 1099.5 555.7L1147.5 555.5L1153.2 552.7ZM1167.6 512.2L1167.5 501.5L1100.5 501.2C1063.7 501.0 1032.0 501.2 1030.2 501.5L1027.0 502.1L1027.0 512.5L1027.0 523.0L1097.4 523.0L1167.7 523.0L1167.6 512.2ZM1140.1 492.3L1167.7 491.7L1167.7 480.0L1167.7 468.3L1132.5 467.5C1113.1 467.1 1081.4 467.1 1062.1 467.5L1027.0 468.3L1027.0 480.1L1027.0 492.0L1045.8 492.3C1089.1 492.9 1114.1 493.0 1140.1 492.3ZM1167.8 447.5L1167.7 436.0L1097.4 436.0L1027.0 436.0L1027.0 447.5L1027.0 459.0L1097.5 459.0L1167.9 459.0L1167.8 447.5ZM1168.0 385.0L1168.1 343.0L1097.5 343.0L1027.0 343.0L1027.0 385.0L1027.0 427.0L1097.4 427.0L1167.9 427.0L1168.0 385.0ZM1140.2 334.3L1167.8 333.7L1167.8 323.3L1167.7 313.0L1155.6 313.0C1148.9 313.0 1134.3 312.7 1123.0 312.4C1111.7 312.0 1085.5 312.1 1064.8 312.5L1027.0 313.2L1027.0 323.6L1027.0 334.0L1045.8 334.3C1089.1 334.9 1114.1 335.0 1140.2 334.3ZM1167.8 291.2L1168.1 279.0L1097.5 279.0L1027.0 279.0L1027.0 291.5L1027.0 304.0L1097.2 303.7L1167.5 303.5L1167.8 291.2ZM1167.9 259.1C1168.1 250.2 1167.9 248.2 1166.6 247.7C1165.8 247.4 1134.1 247.2 1096.3 247.3L1027.5 247.5L1027.2 258.8L1026.9 270.0L1097.3 270.0L1167.6 270.0L1167.9 259.1ZM1139.8 238.3L1167.0 237.7L1167.0 235.3C1167.0 232.0 1162.8 224.1 1159.3 220.8C1157.8 219.3 1154.2 217.1 1151.5 215.8C1146.5 213.5 1146.4 213.5 1098.0 213.5C1062.1 213.5 1048.4 213.9 1045.3 214.8C1037.2 217.2 1029.3 226.2 1027.7 234.7L1027.1 238.0L1045.8 238.3C1089.3 238.9 1114.3 239.0 1139.8 238.3Z"/><path d="M1258.0 1099.8C1260.6 1098.4 1263.3 1096.1 1264.5 1094.0C1266.5 1090.5 1266.5 1089.4 1266.5 890.0C1266.5 696.9 1266.4 689.4 1264.7 686.5C1261.7 681.5 1256.8 678.8 1251.0 678.8C1248.3 678.8 1245.0 679.4 1243.8 680.3C1242.5 681.1 1118.2 769.8 967.5 877.4C810.5 989.5 692.5 1074.3 691.3 1076.1C686.1 1083.3 687.9 1092.9 695.3 1097.8L699.4 1100.5L756.9 1100.5L814.5 1100.5L889.0 1047.1C930.0 1017.7 965.8 992.1 968.5 990.2C973.5 986.6 981.5 980.9 1010.0 960.5C1018.5 954.3 1057.8 926.3 1097.2 898.1C1167.7 847.8 1169.0 846.9 1171.7 848.2L1174.5 849.5L1174.8 920.5C1175.1 998.9 1175.2 996.6 1168.8 1002.9C1162.3 1009.2 1166.3 1009.0 1068.5 1009.3C981.6 1009.5 979.4 1009.5 975.9 1011.5C973.9 1012.6 962.3 1020.9 950.0 1030.0C937.8 1039.1 919.8 1052.3 910.1 1059.3C900.4 1066.3 890.8 1073.9 888.8 1076.2C885.4 1079.8 885.0 1080.8 885.0 1085.7C885.0 1094.0 888.4 1098.8 895.9 1101.0C897.3 1101.5 978.4 1101.9 1076.0 1101.9L1253.6 1102.0L1258.0 1099.8ZM619.6 1097.4C629.0 1092.9 630.8 1079.5 623.0 1072.2C621.2 1070.6 613.2 1064.7 583.0 1043.0C580.3 1041.1 569.4 1033.1 558.6 1025.3C547.9 1017.5 537.9 1010.5 536.3 1009.7C533.9 1008.5 506.5 1008.2 350.5 1007.7C209.6 1007.3 166.7 1006.9 164.0 1006.0C159.1 1004.2 154.3 1000.5 152.2 996.7C150.6 993.7 150.5 984.9 150.0 865.5C149.5 743.9 149.4 737.4 147.7 734.5C146.0 731.8 90.2 688.7 81.2 683.3C73.9 678.8 63.8 681.6 60.0 689.0C58.0 692.9 58.0 694.5 58.0 890.2C58.0 1080.3 58.1 1087.7 59.9 1091.0C60.9 1092.9 63.2 1095.5 65.0 1096.8L68.3 1099.0L342.2 1099.0C592.9 1099.0 616.5 1098.9 619.6 1097.4ZM666.3 1067.9C668.7 1066.6 681.1 1057.8 712.6 1035.0C746.5 1010.6 809.2 965.3 835.4 946.5C847.3 937.9 855.1 932.3 889.5 907.5C901.6 898.8 921.2 884.7 933.0 876.2C944.8 867.7 958.3 857.9 963.0 854.5C973.9 846.5 1022.4 811.6 1036.0 801.9C1041.8 797.7 1058.9 785.4 1074.0 774.5C1120.3 741.0 1135.9 729.8 1151.0 719.0C1159.0 713.4 1167.0 707.3 1168.8 705.6C1174.8 700.0 1175.5 691.1 1170.3 685.0C1165.1 678.8 1167.5 679.0 1105.5 679.0C1064.9 679.0 1048.3 679.3 1046.7 680.1C1045.5 680.8 1034.2 688.8 1021.5 698.0C1008.9 707.1 985.5 724.1 969.5 735.6C931.9 762.8 917.5 773.2 908.1 780.1C903.9 783.1 894.9 789.7 888.0 794.6C881.1 799.6 867.9 809.2 858.5 816.0C849.1 822.8 837.0 831.6 831.5 835.5C810.0 850.9 791.2 864.5 784.5 869.5C777.7 874.5 750.4 894.3 690.7 937.4C674.8 948.9 661.2 958.3 660.5 958.4C659.5 958.5 607.7 921.6 569.5 893.5C565.6 890.6 553.5 881.8 542.5 873.8C476.7 826.2 451.9 808.3 447.5 805.0C444.8 802.9 433.3 794.6 422.0 786.5C410.7 778.3 397.0 768.4 391.5 764.4C386.0 760.3 362.8 743.5 340.0 727.0C317.2 710.5 293.9 693.5 288.2 689.4C282.6 685.2 276.7 681.2 275.2 680.4C273.0 679.3 262.8 679.0 215.5 679.0L158.5 679.0L154.6 681.3C149.2 684.4 146.8 689.1 147.3 695.6C147.5 698.9 148.4 701.7 149.9 703.5C151.8 706.0 161.6 713.3 199.5 740.5C225.8 759.4 275.7 795.3 307.0 818.0C316.6 825.0 330.4 834.9 337.5 840.0C344.6 845.1 371.4 864.4 397.0 882.9C422.6 901.3 451.4 922.1 461.0 929.0C470.6 935.9 490.9 950.5 506.0 961.5C521.1 972.4 539.6 985.7 547.0 991.0C554.4 996.3 565.9 1004.6 572.5 1009.4C584.5 1018.0 598.2 1027.9 632.7 1052.8C642.7 1060.0 652.2 1066.6 653.7 1067.4C657.0 1069.2 663.3 1069.4 666.3 1067.9Z"/></g></svg><span>LOCOVINIAUDIO</span></a>
+    <nav class="links" aria-label="Secciones">
+      <a href="/">Inicio</a>
+      <a href="#eq">EQ</a>
+      <a href="#voz">VOZ</a>
+      <a href="#master">MASTER</a>
+      <a class="cta" href="#contacto">Contacto</a>
+    </nav>
+    <button class="theme" type="button" id="tema" aria-label="Cambiar tema"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 10h14a0 0 0 0 1 0 0v2a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6v-2z"/><path d="M18 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-.6 1 .6 2 0 3M12 3c-.6 1 .6 2 0 3"/><path d="M3 21h16"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="lbl"></span></button>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Suite de plugins locoviniAUDIO</p>
+      <h1>Herramientas propias, <em>hechas desde la mezcla real</em></h1>
+      <p class="lede">Después de más de 20 años mezclando, masterizando y operando sonido en vivo, decidí crear mis propias herramientas para trabajar exactamente como lo necesito. Hoy las uso en las mezclas del estudio y en el máster de los shows.</p>
+      <div class="actions">
+        <a class="btn pri" href="#suite">Conocer la suite</a>
+        <a class="btn" href="https://wa.me/593992747368?text=Hola%20Fernando%2C%20vi%20tus%20plugins%20y%20quiero%20contarte%20de%20mi%20proyecto">Mezclar mi proyecto</a>
+      </div>
+      <span class="status">En desarrollo · en uso real en estudio y en vivo</span>
+    </div>
+    <div class="mark" aria-hidden="true"><svg viewBox="40 80 1245 1040" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="locoviniAUDIO"><g fill="var(--fader)"><rect x="208" y="103" width="67" height="538" rx="33.5"/><rect x="627" y="116" width="67" height="705" rx="33.5"/><rect x="1065" y="103" width="67" height="538" rx="33.5"/></g><g fill="var(--ink)" fill-rule="evenodd"><path class="cap c0" d="M296.6 532.3C304.0 528.3 309.9 520.6 310.3 514.2L310.5 511.5L241.3 511.3C197.1 511.2 171.8 511.4 171.5 512.1C171.1 512.6 171.6 515.2 172.4 517.8C174.9 525.2 181.7 531.5 190.0 534.1C191.4 534.5 215.0 534.8 242.5 534.7C291.7 534.5 292.6 534.5 296.6 532.3ZM291.8 502.2L311.0 501.9L311.0 491.6L311.0 481.3L276.0 480.5C256.8 480.1 225.3 480.1 206.0 480.5L171.0 481.3L171.0 491.6L171.0 502.0L189.8 502.3C213.4 502.7 266.6 502.6 291.8 502.2ZM311.0 459.5L311.0 447.0L241.0 447.0L171.0 447.0L171.0 459.5L171.0 472.0L241.0 471.9L311.0 471.9L311.0 459.5ZM310.8 426.8L310.5 415.5L241.0 415.5L171.5 415.5L171.2 426.8L170.9 438.0L241.0 438.0L311.1 438.0L310.8 426.8ZM291.8 406.2L311.0 405.9L310.8 364.2L310.5 322.5L242.0 322.4C204.3 322.4 172.9 322.6 172.2 322.8C171.3 323.1 171.0 332.4 171.0 364.6L171.0 406.0L189.8 406.3C213.4 406.7 266.6 406.6 291.8 406.2ZM310.8 302.8L311.1 292.0L241.0 292.0L171.0 292.0L171.0 302.4C171.0 309.1 171.4 313.0 172.1 313.2C172.7 313.4 204.1 313.5 241.8 313.5L310.5 313.5L310.8 302.8ZM311.0 270.5L311.0 258.0L241.0 258.0L171.0 258.0L171.0 270.5L171.0 283.0L241.0 283.0L311.0 283.0L311.0 270.5ZM293.2 249.1L311.0 249.0L311.0 238.1L311.0 227.3L276.5 226.5C257.5 226.1 226.0 226.1 206.5 226.5L171.0 227.3L171.0 238.1L171.0 249.0L221.8 249.2C249.7 249.4 273.2 249.4 274.0 249.3C274.8 249.2 283.5 249.1 293.2 249.1ZM310.4 214.4C310.1 207.7 303.6 199.0 296.1 195.3C292.8 193.6 288.5 193.5 242.1 193.2L191.8 192.9L186.6 195.3C183.7 196.6 179.7 199.5 177.7 201.6C173.5 206.0 169.8 215.6 171.8 216.8C172.4 217.2 203.9 217.5 241.7 217.5L310.5 217.5L310.4 214.4Z"/><path class="cap c1" d="M715.5 731.3C722.3 727.7 727.7 720.8 729.3 713.9L730.0 711.2L694.4 710.5C663.9 709.9 591.2 710.6 590.2 711.5C589.3 712.3 591.4 718.2 594.0 722.3C597.1 727.2 602.5 731.2 608.1 732.9C610.2 733.5 631.1 733.8 661.5 733.7C710.7 733.5 711.6 733.5 715.5 731.3ZM726.2 701.0L730.0 701.0L730.0 690.5L730.0 680.0L725.2 680.0C722.6 680.0 699.8 679.8 674.5 679.6C649.2 679.4 619.8 679.5 609.2 679.7L590.0 680.1L590.0 690.5L590.0 701.0L608.8 701.3C619.1 701.5 648.9 701.5 675.0 701.4C701.1 701.2 724.2 701.0 726.2 701.0ZM730.0 658.5L730.0 646.0L660.0 646.0L590.0 646.0L590.0 658.5L590.0 671.0L660.0 671.0L730.0 671.0L730.0 658.5ZM730.0 626.1L730.0 615.2L693.2 614.5C673.0 614.1 645.9 614.0 633.0 614.4C620.1 614.7 605.1 615.0 599.8 615.0L590.0 615.0L590.0 626.0L590.0 637.0L660.0 637.0L730.0 637.0L730.0 626.1ZM701.3 605.4L730.0 604.7L729.8 563.1L729.5 521.5L660.0 521.5L590.5 521.5L590.2 563.2L590.0 605.0L607.2 605.2C655.1 606.0 674.9 606.0 701.3 605.4ZM729.8 501.8L730.1 491.0L660.0 491.0L590.0 491.0L590.0 501.3C590.0 507.0 590.3 512.0 590.7 512.3C591.0 512.7 622.4 512.9 660.4 512.7L729.5 512.5L729.8 501.8ZM730.0 469.5L730.0 457.0L660.0 457.0L590.0 457.0L590.0 469.5L590.0 482.0L660.0 482.0L730.0 482.0L730.0 469.5ZM725.2 448.0L730.0 448.0L730.0 437.0L730.0 426.1L710.8 425.7C700.2 425.5 671.5 425.4 647.0 425.6C622.5 425.8 599.7 426.0 596.2 426.0L590.0 426.0L590.0 437.0L590.0 448.0L608.8 448.3C619.1 448.5 648.4 448.5 674.0 448.4C699.6 448.2 722.6 448.0 725.2 448.0ZM729.2 413.2C728.7 406.5 722.9 398.7 715.5 394.7C711.6 392.5 710.6 392.5 662.0 392.2C607.4 391.9 606.7 392.0 599.0 398.1C593.5 402.5 588.6 412.9 590.5 416.0C590.9 416.6 614.2 416.9 660.3 416.7L729.5 416.5L729.2 413.2Z"/><path class="cap c2" d="M1153.2 552.7C1160.6 549.1 1167.0 540.4 1167.0 534.0C1167.0 532.0 1166.7 532.0 1097.1 532.0L1027.2 532.0L1027.9 535.2C1030.3 545.4 1037.7 553.0 1047.1 555.0C1049.5 555.4 1073.1 555.8 1099.5 555.7L1147.5 555.5L1153.2 552.7ZM1167.6 512.2L1167.5 501.5L1100.5 501.2C1063.7 501.0 1032.0 501.2 1030.2 501.5L1027.0 502.1L1027.0 512.5L1027.0 523.0L1097.4 523.0L1167.7 523.0L1167.6 512.2ZM1140.1 492.3L1167.7 491.7L1167.7 480.0L1167.7 468.3L1132.5 467.5C1113.1 467.1 1081.4 467.1 1062.1 467.5L1027.0 468.3L1027.0 480.1L1027.0 492.0L1045.8 492.3C1089.1 492.9 1114.1 493.0 1140.1 492.3ZM1167.8 447.5L1167.7 436.0L1097.4 436.0L1027.0 436.0L1027.0 447.5L1027.0 459.0L1097.5 459.0L1167.9 459.0L1167.8 447.5ZM1168.0 385.0L1168.1 343.0L1097.5 343.0L1027.0 343.0L1027.0 385.0L1027.0 427.0L1097.4 427.0L1167.9 427.0L1168.0 385.0ZM1140.2 334.3L1167.8 333.7L1167.8 323.3L1167.7 313.0L1155.6 313.0C1148.9 313.0 1134.3 312.7 1123.0 312.4C1111.7 312.0 1085.5 312.1 1064.8 312.5L1027.0 313.2L1027.0 323.6L1027.0 334.0L1045.8 334.3C1089.1 334.9 1114.1 335.0 1140.2 334.3ZM1167.8 291.2L1168.1 279.0L1097.5 279.0L1027.0 279.0L1027.0 291.5L1027.0 304.0L1097.2 303.7L1167.5 303.5L1167.8 291.2ZM1167.9 259.1C1168.1 250.2 1167.9 248.2 1166.6 247.7C1165.8 247.4 1134.1 247.2 1096.3 247.3L1027.5 247.5L1027.2 258.8L1026.9 270.0L1097.3 270.0L1167.6 270.0L1167.9 259.1ZM1139.8 238.3L1167.0 237.7L1167.0 235.3C1167.0 232.0 1162.8 224.1 1159.3 220.8C1157.8 219.3 1154.2 217.1 1151.5 215.8C1146.5 213.5 1146.4 213.5 1098.0 213.5C1062.1 213.5 1048.4 213.9 1045.3 214.8C1037.2 217.2 1029.3 226.2 1027.7 234.7L1027.1 238.0L1045.8 238.3C1089.3 238.9 1114.3 239.0 1139.8 238.3Z"/><path d="M1258.0 1099.8C1260.6 1098.4 1263.3 1096.1 1264.5 1094.0C1266.5 1090.5 1266.5 1089.4 1266.5 890.0C1266.5 696.9 1266.4 689.4 1264.7 686.5C1261.7 681.5 1256.8 678.8 1251.0 678.8C1248.3 678.8 1245.0 679.4 1243.8 680.3C1242.5 681.1 1118.2 769.8 967.5 877.4C810.5 989.5 692.5 1074.3 691.3 1076.1C686.1 1083.3 687.9 1092.9 695.3 1097.8L699.4 1100.5L756.9 1100.5L814.5 1100.5L889.0 1047.1C930.0 1017.7 965.8 992.1 968.5 990.2C973.5 986.6 981.5 980.9 1010.0 960.5C1018.5 954.3 1057.8 926.3 1097.2 898.1C1167.7 847.8 1169.0 846.9 1171.7 848.2L1174.5 849.5L1174.8 920.5C1175.1 998.9 1175.2 996.6 1168.8 1002.9C1162.3 1009.2 1166.3 1009.0 1068.5 1009.3C981.6 1009.5 979.4 1009.5 975.9 1011.5C973.9 1012.6 962.3 1020.9 950.0 1030.0C937.8 1039.1 919.8 1052.3 910.1 1059.3C900.4 1066.3 890.8 1073.9 888.8 1076.2C885.4 1079.8 885.0 1080.8 885.0 1085.7C885.0 1094.0 888.4 1098.8 895.9 1101.0C897.3 1101.5 978.4 1101.9 1076.0 1101.9L1253.6 1102.0L1258.0 1099.8ZM619.6 1097.4C629.0 1092.9 630.8 1079.5 623.0 1072.2C621.2 1070.6 613.2 1064.7 583.0 1043.0C580.3 1041.1 569.4 1033.1 558.6 1025.3C547.9 1017.5 537.9 1010.5 536.3 1009.7C533.9 1008.5 506.5 1008.2 350.5 1007.7C209.6 1007.3 166.7 1006.9 164.0 1006.0C159.1 1004.2 154.3 1000.5 152.2 996.7C150.6 993.7 150.5 984.9 150.0 865.5C149.5 743.9 149.4 737.4 147.7 734.5C146.0 731.8 90.2 688.7 81.2 683.3C73.9 678.8 63.8 681.6 60.0 689.0C58.0 692.9 58.0 694.5 58.0 890.2C58.0 1080.3 58.1 1087.7 59.9 1091.0C60.9 1092.9 63.2 1095.5 65.0 1096.8L68.3 1099.0L342.2 1099.0C592.9 1099.0 616.5 1098.9 619.6 1097.4ZM666.3 1067.9C668.7 1066.6 681.1 1057.8 712.6 1035.0C746.5 1010.6 809.2 965.3 835.4 946.5C847.3 937.9 855.1 932.3 889.5 907.5C901.6 898.8 921.2 884.7 933.0 876.2C944.8 867.7 958.3 857.9 963.0 854.5C973.9 846.5 1022.4 811.6 1036.0 801.9C1041.8 797.7 1058.9 785.4 1074.0 774.5C1120.3 741.0 1135.9 729.8 1151.0 719.0C1159.0 713.4 1167.0 707.3 1168.8 705.6C1174.8 700.0 1175.5 691.1 1170.3 685.0C1165.1 678.8 1167.5 679.0 1105.5 679.0C1064.9 679.0 1048.3 679.3 1046.7 680.1C1045.5 680.8 1034.2 688.8 1021.5 698.0C1008.9 707.1 985.5 724.1 969.5 735.6C931.9 762.8 917.5 773.2 908.1 780.1C903.9 783.1 894.9 789.7 888.0 794.6C881.1 799.6 867.9 809.2 858.5 816.0C849.1 822.8 837.0 831.6 831.5 835.5C810.0 850.9 791.2 864.5 784.5 869.5C777.7 874.5 750.4 894.3 690.7 937.4C674.8 948.9 661.2 958.3 660.5 958.4C659.5 958.5 607.7 921.6 569.5 893.5C565.6 890.6 553.5 881.8 542.5 873.8C476.7 826.2 451.9 808.3 447.5 805.0C444.8 802.9 433.3 794.6 422.0 786.5C410.7 778.3 397.0 768.4 391.5 764.4C386.0 760.3 362.8 743.5 340.0 727.0C317.2 710.5 293.9 693.5 288.2 689.4C282.6 685.2 276.7 681.2 275.2 680.4C273.0 679.3 262.8 679.0 215.5 679.0L158.5 679.0L154.6 681.3C149.2 684.4 146.8 689.1 147.3 695.6C147.5 698.9 148.4 701.7 149.9 703.5C151.8 706.0 161.6 713.3 199.5 740.5C225.8 759.4 275.7 795.3 307.0 818.0C316.6 825.0 330.4 834.9 337.5 840.0C344.6 845.1 371.4 864.4 397.0 882.9C422.6 901.3 451.4 922.1 461.0 929.0C470.6 935.9 490.9 950.5 506.0 961.5C521.1 972.4 539.6 985.7 547.0 991.0C554.4 996.3 565.9 1004.6 572.5 1009.4C584.5 1018.0 598.2 1027.9 632.7 1052.8C642.7 1060.0 652.2 1066.6 653.7 1067.4C657.0 1069.2 663.3 1069.4 666.3 1067.9Z"/></g></svg></div>
+  </div>
+</section>
+
+<div class="meters wrap" aria-label="La suite en cifras">
+  <div class="m"><div class="led"><i class="on"></i><i class="on"></i><i class="on"></i></div><b class="mono">3</b><span>herramientas: estudio, voz y en vivo</span></div>
+  <div class="m"><div class="led"><i class="on"></i><i class="on"></i><i></i></div><b class="mono">27</b><span>módulos de proceso en total</span></div>
+  <div class="m"><div class="led"><i class="on"></i><i></i><i></i></div><b class="mono">0.5<small>ms</small></b><span>de latencia en el MASTER para vivo</span></div>
+  <div class="m"><div class="led"><i class="on"></i><i class="on"></i><i class="on"></i></div><b class="mono">5</b><span>modos por módulo: Estéreo, L, R, Mid y Side</span></div>
+</div>
+
+<section class="sec" id="por-que">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker">Por qué las hice</span><h2>Mi forma de trabajar, en una sola ventana</h2></div>
+      <p>Para cada canción usaba cinco o seis plugins distintos para hacer una sola tarea. Estas herramientas reúnen esos procesos en un orden pensado para mi flujo de trabajo, para que tu música avance más rápido sin perder calidad.</p>
+    </div>
+    <div class="why">
+      <div><span class="n">01</span><b>Calidad primero</b><p>Si un proceso tiene que elegir entre sonar mejor o responder más rápido, gana el sonido.</p></div>
+      <div><span class="n">02</span><b>Mismo nivel, decisiones honestas</b><p>Ganancia automática y bypass al mismo volumen: lo que suena mejor es porque está mejor, no porque está más fuerte.</p></div>
+      <div><span class="n">03</span><b>Escuchar cada paso</b><p>Cada módulo se puede prender, apagar y escuchar solo lo que agrega o quita (DELTA).</p></div>
+      <div><span class="n">04</span><b>Probadas en trabajo real</b><p>Cada versión se prueba en mezclas reales del estudio y en grabaciones de shows antes de quedarse.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="suite">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker">La suite</span><h2>Tres herramientas, tres momentos del sonido</h2></div>
+      <p>Una para preparar la voz, otra para mezclar y masterizar, y otra para el máster de los conciertos.</p>
+    </div>
+    <div class="trio">
+      <a class="pcard" href="#voz"><span class="tag">Paso 1 · Estudio</span><h3>VOZ<small>Preparar voces antes de mezclar</small></h3><p>Nivela, limpia y ordena la voz leyendo toda la toma, para que llegue a la mezcla lista para trabajar.</p><span class="go">Ver los 7 módulos →</span></a>
+      <a class="pcard" href="#eq"><span class="tag">Paso 2 · Estudio</span><h3>EQ<small>Mezcla y masterización</small></h3><p>La “navaja suiza” de mezcla: ecualización, dinámica, saturación, resonancias y más, en una cadena modular.</p><span class="go">Ver los 10 módulos →</span></a>
+      <a class="pcard" href="#master"><span class="tag">En vivo</span><h3>MASTER<small>Bus máster de conciertos</small></h3><p>Lo que las consolas no traen, en el inserto del máster, con latencia casi nula. Funciona incluso sin computadora con DAW.</p><span class="go">Ver los 10 módulos →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="plug" id="voz">
+  <div class="wrap">
+    <div class="plug-h">
+      <div>
+        <span class="kicker">locoviniAUDIO · Paso 1</span>
+        <h2>locoviniAUDIO <span>VOZ</span></h2>
+        <p class="lede">Preparar una voz a mano es de lo que más tiempo toma en una mezcla. VOZ lee toda la toma dentro de Cubase y hace ese trabajo antes de cualquier ecualizador o compresor, respetando la interpretación del cantante.</p>
+        <ul class="pts">
+          <li>Trabaja como extensión ARA: analiza la canción completa, no solo lo que está sonando.</li>
+          <li>La voz sale siempre al mismo nivel promedio (−18 dB RMS donde hay voz).</li>
+          <li>Botón para comparar con la voz original al mismo volumen.</li>
+        </ul>
+      </div>
+      <figure class="shot" aria-label="LOCOVINIAUDIO VOZ">
+  <div class="win"><div class="tb"><i></i><i></i><i></i><span>LOCOVINIAUDIO VOZ</span></div>
+  <div class="chain"><span style="--mc:#c27f7f">Picos</span><span style="--mc:#c98a6b">Dinámica</span><span style="--mc:#88a86f">Gate</span><span style="--mc:#a9a3c9">Sibilancia</span><span style="--mc:#9fc0a8">Respiraciones</span><span style="--mc:#d4a5a5">Boca</span><span style="--mc:#a7b5c4">Ruido</span></div>
+  <svg class="curve" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C60 108 90 70 140 72 S220 118 270 112 S330 40 380 52 S470 120 520 96 S580 78 600 80" fill="none" stroke="var(--latte)" stroke-width="2.5"/><path d="M0 110 C60 108 90 70 140 72 S220 118 270 112 S330 40 380 52 S470 120 520 96 S580 78 600 80 L600 160 L0 160Z" fill="var(--glow)"/></svg>
+  </div>
+</figure>
+    </div>
+    <h3 class="subh2">Los módulos, en orden de la cadena</h3>
+    <div class="mods"><article class="mod" style="--mc:#c27f7f">
+  <h4><i></i>Picos</h4>
+  <p>Primer paso de la cadena: limitador o clip + limitador para domar los picos extremos.</p>
+  <p class="use"><b>En la práctica:</b> voces muy dinámicas que gritan de golpe.</p>
+</article>
+<article class="mod" style="--mc:#c98a6b">
+  <h4><i></i>Dinámica por frases y palabras</h4>
+  <p>Nivela la voz con volumen, no con compresión, en dos niveles: frases y palabras. Tres umbrales (central, alto y bajo) y control de colas que decaen.</p>
+  <p class="use"><b>En la práctica:</b> que el compresor de la mezcla trabaje poco y la voz conserve su interpretación, incluso los gritos.</p>
+</article>
+<article class="mod" style="--mc:#88a86f">
+  <h4><i></i>Gate inteligente</h4>
+  <p>Silencia donde no se canta, sin comerse las respiraciones ni cortar el final de las palabras.</p>
+  <p class="use"><b>En la práctica:</b> limpiar los espacios entre estrofas de una grabación casera.</p>
+</article>
+<article class="mod" style="--mc:#a9a3c9">
+  <h4><i></i>Sibilancia y consonantes</h4>
+  <p>Detecta y controla S, P, B y T que sobresalen.</p>
+  <p class="use"><b>En la práctica:</b> plosivas y eses que molestan antes de entrar a la mezcla.</p>
+</article>
+<article class="mod" style="--mc:#9fc0a8">
+  <h4><i></i>Respiraciones</h4>
+  <p>Las encuentra solo y las deja menos presentes, sin borrarlas: una respiración natural es parte de la interpretación.</p>
+  <p class="use"><b>En la práctica:</b> respiraciones que suenan más fuerte que la voz después de comprimir.</p>
+</article>
+<article class="mod" style="--mc:#d4a5a5">
+  <h4><i></i>Ruidos de boca</h4>
+  <p>Reduce chasquidos y ruidos de saliva.</p>
+  <p class="use"><b>En la práctica:</b> voces grabadas muy cerca del micrófono.</p>
+</article>
+<article class="mod" style="--mc:#a7b5c4">
+  <h4><i></i>Limpieza de ruido de fondo</h4>
+  <p>Limpia ruido de fondo y de sala de grabaciones no tan profesionales.</p>
+  <p class="use"><b>En la práctica:</b> tomas hechas en casa que necesitan sonar de estudio.</p>
+</article></div>
+    <h3 class="subh2">Datos técnicos</h3>
+    <dl class="specs"><div><dt>Uso</dt><dd>Estudio · edición de voces</dd></div><div><dt>Formato</dt><dd>Extensión ARA (VST3)</dd></div><div><dt>Sistema</dt><dd>Windows · Cubase</dd></div><div><dt>Salida</dt><dd>−18 dB RMS promedio</dd></div><div><dt>Estado</dt><dd>En desarrollo, en uso real</dd></div></dl>
+  </div>
+</section>
+
+<section class="plug" id="eq">
+  <div class="wrap">
+    <div class="plug-h">
+      <div>
+        <span class="kicker">locoviniAUDIO · Paso 2</span>
+        <h2>locoviniAUDIO <span>EQ</span></h2>
+        <p class="lede">Una cadena modular para mezclar y masterizar: eliges qué módulos cargar, en qué orden, y escuchas el resultado después de cada uno, igual que se trabaja en una consola o en el DAW.</p>
+        <ul class="pts">
+          <li>Ganancia automática siempre activa para comparar sin engañarse por el volumen.</li>
+          <li>Todos los módulos en Estéreo, L, R, Mid o Side.</li>
+          <li>Botón global MEZCLA / MASTERING y presets propios.</li>
+          <li>Filtros pasa altos y pasa bajos rápidos, fuera de las bandas.</li>
+        </ul>
+      </div>
+      <figure class="shot" aria-label="LOCOVINIAUDIO EQ">
+  <div class="win"><div class="tb"><i></i><i></i><i></i><span>LOCOVINIAUDIO EQ</span></div>
+  <div class="chain"><span style="--mc:#c8a27c">EQ</span><span style="--mc:#6fa89a">Transiente/Tono</span><span style="--mc:#e6e3dd">Resonancias</span><span style="--mc:#d9c27e">Saturación</span><span style="--mc:#a9a3c9">De-esser</span><span style="--mc:#9cc3d5">Aire</span></div>
+  <svg class="curve" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C60 108 90 70 140 72 S220 118 270 112 S330 40 380 52 S470 120 520 96 S580 78 600 80" fill="none" stroke="var(--latte)" stroke-width="2.5"/><path d="M0 110 C60 108 90 70 140 72 S220 118 270 112 S330 40 380 52 S470 120 520 96 S580 78 600 80 L600 160 L0 160Z" fill="var(--glow)"/></svg>
+  </div>
+</figure>
+    </div>
+    <h3 class="subh2">Los módulos</h3>
+    <div class="mods"><article class="mod" style="--mc:#c8a27c">
+  <h4><i></i>EQ de precisión</h4>
+  <p>Ecualizador limpio y transparente, sin color propio. Cada banda puede ser fija o dinámica, en fase natural, lineal o mixta.</p>
+  <p class="use"><b>En la práctica:</b> recortar el “boom” de una guitarra solo cuando aparece, sin vaciar el resto de la interpretación.</p>
+</article>
+<article class="mod" style="--mc:#6fa89a">
+  <h4><i></i>Transiente / Tono</h4>
+  <p>Separa el golpe (transiente) del cuerpo (tono) dentro de una banda y trabaja solo uno de los dos.</p>
+  <p class="use"><b>En la práctica:</b> en guitarras de metal, bajar el tono entre 100 y 200 Hz y dejar intacto el ataque para no perder peso.</p>
+</article>
+<article class="mod" style="--mc:#d9c27e">
+  <h4><i></i>Saturación por banda</h4>
+  <p>Realza y satura solo la zona elegida, con 10 tipos de saturación y calidad seleccionable.</p>
+  <p class="use"><b>En la práctica:</b> dar brillo a una voz o a unos platos saturando en lugar de ecualizar, que suena más natural.</p>
+</article>
+<article class="mod" style="--mc:#e6e3dd">
+  <h4><i></i>Limpiar resonancias</h4>
+  <p>Detecta y suaviza resonancias molestas mientras suena. Puede cortar solo en puntos específicos o en todo el espectro.</p>
+  <p class="use"><b>En la práctica:</b> quitar el “silbido” de una voz o el anillo de una caja sin opacar el sonido.</p>
+</article>
+<article class="mod" style="--mc:#b8a99a">
+  <h4><i></i>Suavizar agudos</h4>
+  <p>Hace los agudos más dulces y menos ásperos, sin quitarles presencia.</p>
+  <p class="use"><b>En la práctica:</b> platos o voces digitales que cansan el oído después de varias escuchas.</p>
+</article>
+<article class="mod" style="--mc:#a9a3c9">
+  <h4><i></i>De-esser</h4>
+  <p>Controla las eses durante toda la interpretación, aunque cambien de lugar y de nivel.</p>
+  <p class="use"><b>En la práctica:</b> voces que tienen eses suaves en una estrofa y cortantes en el coro.</p>
+</article>
+<article class="mod" style="--mc:#c27f7f">
+  <h4><i></i>Control de picos</h4>
+  <p>Recorta solo los picos antes del resto de la cadena: limitador, clip suave, clip duro o clip + limitador.</p>
+  <p class="use"><b>En la práctica:</b> evitar que un grito o un golpe dispare el compresor de más.</p>
+</article>
+<article class="mod" style="--mc:#6fa89a">
+  <h4><i></i>Transientes y sostenido</h4>
+  <p>Controla el ataque y la cola de cada golpe.</p>
+  <p class="use"><b>En la práctica:</b> acortar la cola del bombo en rock y metal para que la mezcla respire.</p>
+</article>
+<article class="mod" style="--mc:#9cc3d5">
+  <h4><i></i>Aire</h4>
+  <p>Agrega brillo sedoso arriba de la mezcla, en fase lineal, sin volverse estridente.</p>
+  <p class="use"><b>En la práctica:</b> recuperar el aire que se perdió al controlar sibilancias y resonancias.</p>
+</article>
+<article class="mod" style="--mc:#8d8780">
+  <h4><i></i>Plugin externo</h4>
+  <p>Carga hasta 4 plugins de otras marcas dentro de la cadena, con buscador y favoritos.</p>
+  <p class="use"><b>En la práctica:</b> meter una puerta de ruido o un compresor favorito sin salir de la misma ventana.</p>
+</article></div>
+    <h3 class="subh2">Datos técnicos</h3>
+    <dl class="specs"><div><dt>Uso</dt><dd>Mezcla y masterización</dd></div><div><dt>Formato</dt><dd>VST3</dd></div><div><dt>Sistema</dt><dd>Windows · Cubase</dd></div><div><dt>Fase</dt><dd>Natural, lineal o mixta</dd></div><div><dt>Estado</dt><dd>En uso en mezclas reales</dd></div></dl>
+  </div>
+</section>
+
+<section class="plug" id="master">
+  <div class="wrap">
+    <div class="plug-h">
+      <div>
+        <span class="kicker">locoviniAUDIO · En vivo</span>
+        <h2>locoviniAUDIO <span>MASTER</span></h2>
+        <p class="lede">Va en el inserto del bus máster de cualquier consola y suma lo que las consolas modernas no traen: control de resonancias, EQ dinámico inteligente, generador de graves y más, con una latencia casi imperceptible.</p>
+        <ul class="pts">
+          <li>Aplicación independiente en Mac: no necesita Cubase ni ningún DAW.</li>
+          <li>Latencia total de 0.5 ms con control de picos.</li>
+          <li>Umbrales con recorrido acotado, pensados para no pasarse en pleno show.</li>
+          <li>Si la interfaz de audio se desconecta, la salida se silencia sola.</li>
+        </ul>
+      </div>
+      <figure class="shot"><div class="win"><img src="img/master-eq.webp" alt="locoviniAUDIO MASTER trabajando con música real" width="1295" height="872" loading="lazy"></div></figure>
+    </div>
+    <h3 class="subh2">Los módulos, en orden de la cadena</h3>
+    <div class="mods"><article class="mod" style="--mc:#c27f7f">
+  <h4><i></i>Control de picos HARD → SOFT</h4>
+  <p>Clip duro y clip suave en cadena, cada uno con su umbral, pensado para el máster en vivo.</p>
+  <p class="use"><b>En la práctica:</b> ganar nivel en el PA controlando los golpes de bombo y caja.</p>
+</article>
+<article class="mod" style="--mc:#c8a27c">
+  <h4><i></i>EQ fijo, dinámico y saturación</h4>
+  <p>Cada banda elige ser EQ normal, EQ dinámico (con AUTO que aprende la zona y recorta o realza) o saturación.</p>
+  <p class="use"><b>En la práctica:</b> corregir la sala en tiempo real sin perseguir la mezcla con los faders.</p>
+</article>
+<article class="mod" style="--mc:#6fa89a">
+  <h4><i></i>Transiente / Tono</h4>
+  <p>Baja solo el tono de una zona sin perder el golpe.</p>
+  <p class="use"><b>En la práctica:</b> limpiar 400–500 Hz de toda la mezcla sin que pierda peso.</p>
+</article>
+<article class="mod" style="--mc:#e6e3dd">
+  <h4><i></i>Limpiar resonancias</h4>
+  <p>Actúa en todo el espectro, con puntos donde puede trabajar más o menos.</p>
+  <p class="use"><b>En la práctica:</b> resonancias de la sala o del sistema que aparecen en ciertas canciones.</p>
+</article>
+<article class="mod" style="--mc:#b8a99a">
+  <h4><i></i>Suavizar agudos</h4>
+  <p>Agudos menos agresivos para el público.</p>
+  <p class="use"><b>En la práctica:</b> sistemas brillantes o salas muy reflectivas.</p>
+</article>
+<article class="mod" style="--mc:#a9a3c9">
+  <h4><i></i>De-esser por zona</h4>
+  <p>Controla las eses de toda la mezcla; se usa en el canal Mid.</p>
+  <p class="use"><b>En la práctica:</b> voces que cortan en el PA aun con buen EQ por canal.</p>
+</article>
+<article class="mod" style="--mc:#9cc3d5">
+  <h4><i></i>Aire</h4>
+  <p>Brillo sedoso y suave al final de la cadena.</p>
+  <p class="use"><b>En la práctica:</b> devolver claridad después de suavizar agudos.</p>
+</article>
+<article class="mod" style="--mc:#8f7fb8">
+  <h4><i></i>Generador de graves</h4>
+  <p>Dos modos: disparado por el bombo (PA con subs fuertes) o psicoacústico (PA pequeños sin mucho sub).</p>
+  <p class="use"><b>En la práctica:</b> que el bombo se sienta en el pecho aunque el sistema sea limitado.</p>
+</article>
+<article class="mod" style="--mc:#7fa7c9">
+  <h4><i></i>Estéreo</h4>
+  <p>Abre un poco la imagen estéreo sin perder el centro, con los graves siempre en mono y protección de fase.</p>
+  <p class="use"><b>En la práctica:</b> que el público escuche las dos cajas del PA, no una mezcla “mono”.</p>
+</article>
+<article class="mod" style="--mc:#8d8780">
+  <h4><i></i>Plugin externo</h4>
+  <p>Hasta 4 plugins de otras marcas dentro de la cadena.</p>
+  <p class="use"><b>En la práctica:</b> sumar una herramienta específica sin otra computadora.</p>
+</article></div>
+    <h3 class="subh2">Cada módulo, trabajando con música real</h3>
+<div class="gal" id="galeria" tabindex="0" aria-label="Capturas de los módulos del MASTER"><figure><img src="img/master-picos.webp" alt="locoviniAUDIO MASTER, módulo Control de picos HARD → SOFT" width="1295" height="872" loading="lazy"><figcaption>Control de picos HARD → SOFT</figcaption></figure><figure><img src="img/master-eq.webp" alt="locoviniAUDIO MASTER, módulo EQ dinámico con AUTO" width="1295" height="872" loading="lazy"><figcaption>EQ dinámico con AUTO</figcaption></figure><figure><img src="img/master-transiente.webp" alt="locoviniAUDIO MASTER, módulo Transiente / Tono en Mid" width="1295" height="872" loading="lazy"><figcaption>Transiente / Tono en Mid</figcaption></figure><figure><img src="img/master-resonancias.webp" alt="locoviniAUDIO MASTER, módulo Limpiar resonancias" width="1295" height="872" loading="lazy"><figcaption>Limpiar resonancias</figcaption></figure><figure><img src="img/master-suavizar.webp" alt="locoviniAUDIO MASTER, módulo Suavizar agudos" width="1295" height="872" loading="lazy"><figcaption>Suavizar agudos</figcaption></figure><figure><img src="img/master-deesser.webp" alt="locoviniAUDIO MASTER, módulo De-esser por zona" width="1295" height="872" loading="lazy"><figcaption>De-esser por zona</figcaption></figure><figure><img src="img/master-aire.webp" alt="locoviniAUDIO MASTER, módulo Aire" width="1295" height="872" loading="lazy"><figcaption>Aire</figcaption></figure><figure><img src="img/master-graves.webp" alt="locoviniAUDIO MASTER, módulo Generador de graves" width="1295" height="872" loading="lazy"><figcaption>Generador de graves</figcaption></figure><figure><img src="img/master-estereo.webp" alt="locoviniAUDIO MASTER, módulo Estéreo" width="1295" height="872" loading="lazy"><figcaption>Estéreo</figcaption></figure><figure><img src="img/master-picos2.webp" alt="locoviniAUDIO MASTER, módulo Control de picos al final" width="1295" height="872" loading="lazy"><figcaption>Control de picos al final</figcaption></figure></div>
+<div class="galnav"><button type="button" data-d="-1" aria-label="Captura anterior">←</button><button type="button" data-d="1" aria-label="Captura siguiente">→</button></div>
+    <h3 class="subh2">Datos técnicos</h3>
+    <dl class="specs"><div><dt>Uso</dt><dd>Bus máster en vivo</dd></div><div><dt>Formato</dt><dd>App independiente, VST3 y AU</dd></div><div><dt>Sistema</dt><dd>Mac y Windows</dd></div><div><dt>Latencia</dt><dd>0.5 ms (24 muestras)</dd></div><div><dt>Conexión</dt><dd>Inserto analógico del máster</dd></div></dl>
+  </div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker">Preguntas frecuentes</span><h2>Lo que más me preguntan</h2></div>
+      <p>Si tu duda no está aquí, escríbeme y la conversamos.</p>
+    </div>
+    <div class="faq">
+      <details><summary>¿Los plugins están a la venta?</summary><p>Por ahora no. Son mis herramientas de trabajo y las sigo perfeccionando con cada mezcla y cada show. Cuando estén terminadas decidiré si las comparto; si pasa, lo anunciaré aquí y en mis redes.</p></details>
+      <details><summary>¿Cómo se benefician mis canciones?</summary><p>Cada mezcla, masterización y show que hago ya pasa por estas herramientas. Me permiten trabajar más rápido en lo repetitivo y dedicar más tiempo a lo creativo de tu música.</p></details>
+      <details><summary>¿Reemplazan el oído del ingeniero?</summary><p>No. Automatizan tareas repetitivas, pero cada decisión la tomo yo escuchando. Por eso todas tienen comparación al mismo nivel y la opción de escuchar solo lo que cada módulo hace.</p></details>
+      <details><summary>¿En qué sistemas funcionan?</summary><p>EQ y VOZ funcionan en Windows dentro de Cubase. MASTER funciona en Mac como aplicación independiente (y como VST3/AU), y en Windows como VST3.</p></details>
+      <details><summary>¿Puedo verlas funcionando?</summary><p>Voy publicando avances, capturas y videos en mi Instagram y Facebook. Si vienes al estudio o tomas clases conmigo, las ves en una sesión real.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contacto">
+  <div class="wrap contact">
+    <div>
+      <span class="kicker">Tu proyecto</span>
+      <h2>Herramientas propias al servicio de tu música</h2>
+      <p>Mezcla, masterización, sonido en vivo y clases. Cuéntame qué estás preparando.</p>
+    </div>
+    <div class="cards">
+      <a class="ccard wa" href="https://wa.me/593992747368?text=Hola%20Fernando%2C%20vi%20tus%20plugins%20y%20quiero%20contarte%20de%20mi%20proyecto"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/></svg></span><span><b>WhatsApp</b><small>+593 99 274 7368</small></span><span class="go">→</span></a>
+      <a class="ccard" href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9H5v-9"/></svg></span><span><b>Ver servicios y trabajos</b><small>locoviniaudio.net</small></span><span class="go">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="quote">Pasión, innovación y compromiso en cada proyecto</span>
+    <span>© 2026 locoviniAUDIO · Fernando Lituma López</span>
+  </div>
+</footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('tema'),l=b.querySelector('.lbl');
+function actual(){var t=r.getAttribute('data-theme');return t||'dark'}
+function pinta(){var t=actual();l.textContent=t==='dark'?'Capuchino':'Estudio nocturno';b.setAttribute('aria-label',t==='dark'?'Cambiar a tema capuchino':'Cambiar a tema estudio nocturno');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#121212':'#f7f3ee'}
+b.addEventListener('click',function(){var n=actual()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('lva-tema',n)}catch(e){}pinta()});
+pinta();})();
+</script>
+<script>
+(function(){var g=document.getElementById('galeria');if(!g)return;
+function mv(d){var w=g.querySelector('figure').getBoundingClientRect().width+14;g.scrollBy({left:d*w,behavior:'smooth'})}
+document.querySelectorAll('.galnav button').forEach(function(b){b.addEventListener('click',function(){mv(+b.dataset.d)})});
+g.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){mv(1);e.preventDefault()}if(e.key==='ArrowLeft'){mv(-1);e.preventDefault()}});})();
+</script>
+</body>
+</html>
