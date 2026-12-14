@@ -279,7 +279,7 @@ html=f'''{head}<style>{css}{extra_css}</style>
         <h2>locoviniAUDIO <span>VOZ</span></h2>
         <p class="lede">Preparar una voz a mano es de lo que más tiempo toma en una mezcla. VOZ lee toda la toma dentro de Cubase y hace ese trabajo antes de cualquier ecualizador o compresor, respetando la interpretación del cantante.</p>
         <ul class="pts">
-          <li>Trabaja como extensión ARA: analiza la canción completa, no solo lo que está sonando.</li>
+          <li>Trabaja como extensión ARA: analiza la toma de voz completa, con la ventaja de saber exactamente lo que viene.</li>
           <li>La voz sale siempre al mismo nivel promedio (−18 dB RMS donde hay voz).</li>
           <li>Bypass general al mismo volumen, para comparar con la voz original sin engañarse.</li>
         </ul>
